@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w180-zero",
+ "description": "Kanta pays 378000 din at minute 600 (rate 1260); then exchange 0 (zero).",
+ "input": {"actions":[{"wait":180},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":0}]},
+ "expectCode": "exchange.notPositive",
+ "exitCode": 2,
+ "output": {"error":"Dinar amount must be positive.","actionIndex":2}
+}

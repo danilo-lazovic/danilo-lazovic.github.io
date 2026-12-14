@@ -1,0 +1,8 @@
+{
+ "name": "invalid-estimate-too-big",
+ "description": "An estimate beyond a 32-bit integer.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":3000000000,"officialLevyDm":0,"actualChargeDm":0,"stamp":"Tolerisati"}}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"Could not convert to integer: 3000000000. Path 'actions[0].decide.estimateDm', line 1, position 67.","actionIndex":0}
+}

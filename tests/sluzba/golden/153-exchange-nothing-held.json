@@ -1,0 +1,8 @@
+{
+ "name": "exchange-nothing-held",
+ "description": "Exchange before any dinars are held.",
+ "input": {"actions":[{"exchange":1}]},
+ "expectCode": "exchange.moreThanHeld",
+ "exitCode": 2,
+ "output": {"error":"Cannot exchange more dinars than the wallet holds.","actionIndex":0}
+}

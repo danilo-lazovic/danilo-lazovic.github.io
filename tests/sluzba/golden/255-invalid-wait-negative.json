@@ -1,0 +1,8 @@
+{
+ "name": "invalid-wait-negative",
+ "description": "A negative wait.",
+ "input": {"actions":[{"wait":-1}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'wait' must be a whole number of minutes, zero or more.","actionIndex":0}
+}

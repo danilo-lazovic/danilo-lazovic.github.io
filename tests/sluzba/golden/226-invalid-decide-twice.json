@@ -1,0 +1,8 @@
+{
+ "name": "invalid-decide-twice",
+ "description": "The same criminal decided twice.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.alreadyDecided",
+ "exitCode": 2,
+ "output": {"error":"Criminal 'kanta' already has a decision.","actionIndex":1}
+}

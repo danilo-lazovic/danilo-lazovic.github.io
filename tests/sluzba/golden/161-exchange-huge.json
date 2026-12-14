@@ -1,0 +1,8 @@
+{
+ "name": "exchange-huge",
+ "description": "An exchange of a very large amount.",
+ "input": {"actions":[{"exchange":9007199254740000}]},
+ "expectCode": "exchange.moreThanHeld",
+ "exitCode": 2,
+ "output": {"error":"Cannot exchange more dinars than the wallet holds.","actionIndex":0}
+}

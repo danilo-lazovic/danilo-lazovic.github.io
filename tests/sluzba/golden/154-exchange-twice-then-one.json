@@ -1,0 +1,8 @@
+{
+ "name": "exchange-twice-then-one",
+ "description": "Two partial exchanges, the clock moving between them, then one dinar.",
+ "input": {"actions":[{"wait":100},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":100000},{"exchange":100000},{"exchange":1}]},
+ "expectCode": "exchange.noMarks",
+ "exitCode": 2,
+ "output": {"error":"1 dinars buy no marks once the dealer has taken his fee; the smallest amount that does is 2332 dinars.","actionIndex":4}
+}

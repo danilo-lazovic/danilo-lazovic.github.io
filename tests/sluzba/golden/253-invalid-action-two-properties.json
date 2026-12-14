@@ -1,0 +1,8 @@
+{
+ "name": "invalid-action-two-properties",
+ "description": "An action with two properties.",
+ "input": {"actions":[{"wait":1,"exchange":2}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"An action must have exactly one property: 'wait', 'decide' or 'exchange'.","actionIndex":0}
+}

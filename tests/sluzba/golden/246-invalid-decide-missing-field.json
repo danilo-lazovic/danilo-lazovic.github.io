@@ -1,0 +1,8 @@
+{
+ "name": "invalid-decide-missing-field",
+ "description": "A decision without a charge.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1,"officialLevyDm":0,"stamp":"Ukloniti"}}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'decide' is missing the property 'actualChargeDm'; expected exactly criminalId, estimateDm, officialLevyDm, actualChargeDm and stamp.","actionIndex":0}
+}

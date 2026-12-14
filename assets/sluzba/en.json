@@ -1,0 +1,54 @@
+{
+  "dan.proba.uvod": "Colleague,\n\nI leave you the desk as it is. At seven: the teleprinter dispatch and the paper. By half past: the directive. Then calls and envelopes. No paper is complete. The dispatch counts goods, the paper knows prices, people lie as much as they dare.\n\nFor each card due, enter an earnings estimate and the levy in marks, then stamp it. TOLERISATI (tolerate): he pays and carries on, partly in dinars. PRITISNUTI (pressure): all in marks, and he feels it. UKLONITI (remove): a signature, a cost, and someone else steps in.\n\nAnything you collect above what you write down is yours. Control checks your estimates against the same papers. Change dinars early.\n\nGood luck. I had none.\nM. R.",
+
+  "roba.benzin": "Petrol (litre)",
+  "roba.insulin": "Insulin (box)",
+  "roba.cigarete": "Foreign cigarettes (carton)",
+
+  "kriminalac.kanta.ime": "Kanta",
+  "kriminalac.profesor.ime": "Profesor",
+  "kriminalac.silja.ime": "Šilja",
+
+  "terenac.ciric.ime": "Ćirić",
+
+  "dokument.depesa.naslov": "Dispatch No. 0417-III, URGENT",
+  "dokument.depesa.tekst": "STRICTLY CONFIDENTIAL\nDIRECTORATE 9, Economic Surveillance Section\n\nSubject: Operational findings for the current settlement\n\n1. At the river crossing near Donja Brestovača, the transfer of 700 (seven hundred) litres of petrol in canisters was recorded during the past week. The channel is linked to the person known by the nickname KANTA. According to operational findings, part of the fuel is passed across the river for the needs of volunteer units.\n\n2. An extraordinary inventory at the pharmacy of the Third General Hospital established a shortfall of 60 (sixty) boxes of insulin. The named PROFESOR, former head of that pharmacy, has previously come to the attention of this service.\n\n3. During the past week a river police patrol recorded night-time unloadings totalling 120 (one hundred and twenty) cartons of foreign cigarettes at the landing near Ciglana. The goods are distributed to kiosks run by the person known by the nickname ŠILJA.\n\nPrices and costs are not the subject of this dispatch.\n\nForwarded for information and further action.",
+
+  "dokument.novine.naslov": "KALDRMA, daily, morning edition",
+  "dokument.novine.tekst": "KALDRMA, price 200 dinars (yesterday 150)\n\nTHE MARKET YESTERDAY\nPrices in marks, since nobody writes them in dinars any more:\npetrol from a canister, per litre: 3\nforeign cigarettes, per carton: 12\nflour, per kilo: 1\neggs, per ten: 2\ncoffee, per hundred grams: 3\n\nSMALL ADS\nFor sale: insulin, original packaging, 15 marks a box. Foreign currency only. Tel. 33-418, after 8 p.m.\nWill swap winter tyres for firewood. Tel. 41-062.\nMaths lessons given for marks or groceries. Tel. 28-770.\nSeeking any news of my son Dragan, who left as a volunteer in March and has not been in touch since. His mother. Tel. 27-905.\n\nCRIME\nA girl (12) from Donja Brestovača suffered severe burns while selling petrol from bottles by the roadside with her brother. According to witnesses, the canister was set alight by a customer's cigarette. She was taken to the Third General Hospital, where, we understand, there are not enough bandages or burn medicines.\n\nLETTERS\nMy husband died in the Third General Hospital after three weeks of waiting for insulin. The hospital pharmacy told us there was none. The same day I saw it in a small ad, for marks. Will someone explain to me where it went.\nS. M., pensioner",
+
+  "dokument.direktiva.naslov": "Directive No. 12",
+  "dokument.direktiva.tekst": "STRICTLY CONFIDENTIAL\nDIRECTORATE 9, Office of the Chief\n\nSubject: Conduct in the current settlement\n\n1. The Section's quota for the current settlement is 850 (eight hundred and fifty) DM. Payment in marks only, no later than the close of the shift.\n\n2. Persons connected with supplying the Volunteers' Aid Committee are not to be touched. Measures of pressure or removal are not to be applied to them without the written consent of the Chief.\n\n3. Estimates entered on the cards must correspond to the available sources. Internal control carries out inspections without notice.\n\nAct as ordered. Report on steps taken.\n\nThe Chief\n\nIn pen, in the margin: \"Brestovača falls under this.\"",
+
+  "dokument.poruka-kanta.naslov": "Note with the envelope: Kanta",
+  "dokument.poruka-kanta.tekst": "Boss, Kanta here, my respects.\n\nWhat a week, don't ask. The river's up, the boatman raised his price, so I gave him 400 marks, and another 200 at the crossing to let me through. That's 600 marks before I'd sold a single litre. In the end I was left with 1005 marks, I added it all up twice.\n\nThe kids by the road sell it by the bottle, people have no money. And don't forget I supply the ones across the river too, so let that count for something with someone upstairs.\n\nRegards to your family.",
+
+  "dokument.poruka-ciric.naslov": "Telephone: field agent Ćirić",
+  "dokument.poruka-ciric.tekst": "Ćirić here. I'll be quick, I'm at a payphone.\n\nI was at the landing near Ciglana every night this week, saw it all with my own eyes. Šilja took in 84 cartons over the week, not one more, I counted while they unloaded. He paid the boatman 240 marks for the whole week, in total, not a mark more. The kiosks are working, the police don't bother him.\n\nOh, and if you could spare something for petrol these days, you know how it is. I'll be in touch.",
+
+  "dokument.poruka-profesor.naslov": "Letter: Profesor",
+  "dokument.poruka-profesor.tekst": "Dear Sir,\n\nI see no point in lying to a service that counts my boxes anyway, so I will be brief. In the past week 60 boxes were sold. I paid the orderly and the driver 200 marks in total. That leaves me 700 marks.\n\nI know what you think. In the hospital those boxes would go to people with connections anyway, not to the people who need them. I sell them to anyone who has marks. I do not claim that is better. I claim only that the figures are correct.\n\nRespectfully,\nD. P.",
+
+  "dokument.poruka-silja.naslov": "Note: Šilja",
+  "dokument.poruka-silja.tekst": "Here's mine.\n\nBad week, no kidding. The police are hanging round the landing, the kiosk guys are moaning, people buy them one at a time. I cleared 960 marks. That's it.\n\nIf you want part of it in dinars, I've got dinars, as many as you like, it's easier for me. Just don't squeeze me, man. I'm not Kanta.",
+
+  "racun.grejanje.ime": "Heating and electricity, arrears",
+  "racun.grejanje.posledica": "The heating plant has shut off the radiators in the flat. Ljilja and Mother sleep in their coats, in the same room, next to the hotplate.",
+  "racun.lekovi.ime": "Mother's medicine, one month",
+  "racun.lekovi.posledica": "Mother has run out of her heart medication. The pharmacy does not take dinars, and the people in the small ads want even more.",
+  "racun.hrana.ime": "Food for the household",
+  "racun.hrana.posledica": "Ljilja went to her sister's for flour and eggs. She said nothing. Jelena is not coming home from the student hostel this week; she says she has an exam.",
+
+  "morning.outcome.grows": "{0}: got off lightly, without objection. Operational work has established that the named person is expanding and looking for new channels.",
+  "morning.outcome.calm": "{0}: levy paid on time. No new findings.",
+  "morning.outcome.resentful": "{0}: levy paid with complaint. In conversation the named person speaks unfavourably of the service.",
+  "morning.outcome.refuses": "{0}: levy not paid. According to findings, the named person is seeking other protection.",
+  "morning.outcome.removed": "{0}: person removed. Overnight the channel was taken over by unknown persons.",
+  "morning.outcome.undecided": "{0}: card not processed. The old levy remains in force, and he knows how to read that.",
+  "morning.quota.met": "The quota for the settlement has been met. The Chief has no objections.",
+  "morning.quota.missed": "The quota for the settlement has not been met.",
+  "morning.boss.shortfall": "The Chief orders that the difference of {0} DM be made up in the next settlement. A reprimand has been entered in your personnel file.",
+  "morning.audit": "Internal control has requested access to the cards. The estimates entered do not correspond to the sources. You are summoned for an interview.",
+  "morning.agent.bought": "{0} has received his share. He says he will count more carefully from now on.",
+  "morning.agent.skims": "{0} is still reporting less than the dispatch records. The difference stays with him."
+}

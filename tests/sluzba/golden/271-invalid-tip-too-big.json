@@ -1,0 +1,8 @@
+{
+ "name": "invalid-tip-too-big",
+ "description": "A tip beyond a 32-bit integer.",
+ "input": {"agentTipsDm":{"ciric":3000000000}},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"The tip for field agent 'ciric' must be a whole number of marks.","actionIndex":-1}
+}

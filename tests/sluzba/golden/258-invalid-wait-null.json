@@ -1,0 +1,8 @@
+{
+ "name": "invalid-wait-null",
+ "description": "A null wait.",
+ "input": {"actions":[{"wait":null}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'wait' must be a whole number of minutes, zero or more.","actionIndex":0}
+}

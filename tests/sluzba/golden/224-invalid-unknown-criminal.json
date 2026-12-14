@@ -1,0 +1,8 @@
+{
+ "name": "invalid-unknown-criminal",
+ "description": "A criminal who is not on the desk.",
+ "input": {"actions":[{"decide":{"criminalId":"nobody","estimateDm":1,"officialLevyDm":1,"actualChargeDm":1,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.unknownCriminal",
+ "exitCode": 2,
+ "output": {"error":"Unknown criminal 'nobody'.","actionIndex":0}
+}

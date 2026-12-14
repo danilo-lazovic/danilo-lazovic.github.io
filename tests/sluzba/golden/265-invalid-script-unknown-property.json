@@ -1,0 +1,8 @@
+{
+ "name": "invalid-script-unknown-property",
+ "description": "A script property nobody knows.",
+ "input": {"zzz":1},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"Unknown script property 'zzz'; expected 'actions', 'paidBillIds' or 'agentTipsDm'.","actionIndex":-1}
+}

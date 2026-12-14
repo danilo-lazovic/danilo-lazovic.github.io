@@ -1,0 +1,8 @@
+{
+ "name": "invalid-charge-below-levy",
+ "description": "Charging less than the book says.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":0,"officialLevyDm":5,"actualChargeDm":4,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.chargeBelowLevy",
+ "exitCode": 2,
+ "output": {"error":"Actual charge must not be below the official levy.","actionIndex":0}
+}

@@ -1,0 +1,8 @@
+{
+ "name": "invalid-action-empty",
+ "description": "An empty action.",
+ "input": {"actions":[{}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"An action must have exactly one property: 'wait', 'decide' or 'exchange'.","actionIndex":0}
+}

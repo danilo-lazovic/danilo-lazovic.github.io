@@ -1,0 +1,8 @@
+{
+ "name": "exchange-after-close",
+ "description": "Exchange after the shift is over is refused.",
+ "input": {"actions":[{"wait":470},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":100000},{"exchange":1}]},
+ "expectCode": "shift.over",
+ "exitCode": 2,
+ "output": {"error":"The shift is over.","actionIndex":3}
+}

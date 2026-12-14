@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w420-negative",
+ "description": "Kanta pays 514200 din at minute 840 (rate 1714); then exchange -7 (negative).",
+ "input": {"actions":[{"wait":420},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":-7}]},
+ "expectCode": "exchange.notPositive",
+ "exitCode": 2,
+ "output": {"error":"Dinar amount must be positive.","actionIndex":2}
+}

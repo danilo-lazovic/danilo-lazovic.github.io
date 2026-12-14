@@ -1,0 +1,8 @@
+{
+ "name": "invalid-tips-array",
+ "description": "Tips as an array.",
+ "input": {"agentTipsDm":[]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'agentTipsDm' must be an object of field agent id to marks.","actionIndex":-1}
+}

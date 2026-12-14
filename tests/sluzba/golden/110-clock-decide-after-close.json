@@ -1,0 +1,8 @@
+{
+ "name": "clock-decide-after-close",
+ "description": "Deciding at closing time is refused.",
+ "input": {"actions":[{"wait":480},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}}]},
+ "expectCode": "shift.over",
+ "exitCode": 2,
+ "output": {"error":"The shift is over.","actionIndex":1}
+}

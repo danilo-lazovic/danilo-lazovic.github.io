@@ -1,0 +1,8 @@
+{
+ "name": "invalid-decide-not-object",
+ "description": "A decision that is a number.",
+ "input": {"actions":[{"decide":5}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'decide' must be an object with criminalId, estimateDm, officialLevyDm, actualChargeDm and stamp.","actionIndex":0}
+}

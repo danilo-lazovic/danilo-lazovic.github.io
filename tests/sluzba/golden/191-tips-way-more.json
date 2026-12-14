@@ -1,0 +1,8 @@
+{
+ "name": "tips-way-more",
+ "description": "Tip to the field agent: 1000000 (209 available).",
+ "input": {"agentTipsDm":{"ciric":1000000},"actions":[{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":375,"actualChargeDm":600,"stamp":"Tolerisati"}},{"decide":{"criminalId":"profesor","estimateDm":700,"officialLevyDm":175,"actualChargeDm":280,"stamp":"Tolerisati"}},{"decide":{"criminalId":"silja","estimateDm":1200,"officialLevyDm":300,"actualChargeDm":480,"stamp":"Tolerisati"}}]},
+ "expectCode": "settle.overspent",
+ "exitCode": 2,
+ "output": {"error":"Bills and tips come to 1000000 DM but only 209 DM is left after the boss.","actionIndex":-1}
+}

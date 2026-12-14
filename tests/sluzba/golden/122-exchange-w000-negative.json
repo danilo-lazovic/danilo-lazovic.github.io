@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w000-negative",
+ "description": "Kanta pays 300000 din at minute 420 (rate 1000); then exchange -7 (negative).",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":-7}]},
+ "expectCode": "exchange.notPositive",
+ "exitCode": 2,
+ "output": {"error":"Dinar amount must be positive.","actionIndex":1}
+}

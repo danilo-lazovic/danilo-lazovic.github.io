@@ -1,0 +1,8 @@
+{
+ "name": "invalid-stamp-null",
+ "description": "A null stamp.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1,"officialLevyDm":0,"actualChargeDm":0,"stamp":null}}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"Cannot convert null value to Sluzba.Core.Stamp. Path 'actions[0].decide.stamp', line 1, position 109.","actionIndex":0}
+}

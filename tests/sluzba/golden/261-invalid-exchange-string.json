@@ -1,0 +1,8 @@
+{
+ "name": "invalid-exchange-string",
+ "description": "An exchange written as text.",
+ "input": {"actions":[{"exchange":"5"}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'exchange' must be a whole number of dinars.","actionIndex":0}
+}

@@ -1,0 +1,8 @@
+{
+ "name": "invalid-negative-estimate-before-levy",
+ "description": "Both estimate and levy negative: estimate reported first.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":-1,"officialLevyDm":-1,"actualChargeDm":-1,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.negativeEstimate",
+ "exitCode": 2,
+ "output": {"error":"Estimate must not be negative.","actionIndex":0}
+}

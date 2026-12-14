@@ -1,0 +1,8 @@
+{
+ "name": "invalid-error-in-second-action",
+ "description": "The second action fails; the index says so.",
+ "input": {"actions":[{"wait":5},{"decide":{"criminalId":"nobody","estimateDm":1,"officialLevyDm":1,"actualChargeDm":1,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.unknownCriminal",
+ "exitCode": 2,
+ "output": {"error":"Unknown criminal 'nobody'.","actionIndex":1}
+}
