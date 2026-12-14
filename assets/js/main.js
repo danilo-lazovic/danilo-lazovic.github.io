@@ -252,6 +252,40 @@
     });
   })();
 
+  /* Služba: the trial day is fetched only when somebody opens it, so the page stays light for everyone else. */
+  (function () {
+    var btn = document.querySelector('[data-sluzba-start]'), box = document.getElementById('sluzba-igra');
+    if (!btn || !box) return;
+    var host = box.querySelector('[data-sluzba-host]'), asked = false;
+    function script(src) {
+      return new Promise(function (ok, no) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = ok; s.onerror = no;
+        document.head.appendChild(s);
+      });
+    }
+    function show(on) {
+      box.hidden = !on;
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on) { btn.focus({ preventScroll: true }); return; }
+      if (!asked) {
+        asked = true;
+        script('assets/sluzba/core.js?v=1')
+          .then(function () { return script('assets/sluzba/igra.js?v=1'); })
+          .then(function () { return window.SluzbaIgra.mount(host); })
+          .catch(function () {
+            asked = false;
+            host.textContent = root.getAttribute('data-lang') === 'sr'
+              ? 'Igra nije mogla da se učita. Osvežite stranu i probajte ponovo.'
+              : 'The game could not be loaded. Reload the page and try again.';
+          });
+      }
+      box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    btn.addEventListener('click', function () { show(box.hidden); });
+    box.querySelector('[data-sluzba-close]').addEventListener('click', function () { show(false); });
+  })();
+
   /* Nem' kad: an ASCII clock that shows the real time. 21 x 11 characters, redrawn every second. */
   function clockRows(d) {
     var W = 21, H = 11, cx = 10, cy = 5, rx = 9.6, ry = 4.9, g = [], x, y, i, a;

@@ -99,6 +99,77 @@ body { margin: 0; background: var(--paper); }
   .game-text h2.dn-heading { font-size: 34px; line-height: 38px; }
 }
 
+/* Služba, played on the page: a desk made of text. The log is the paper, the buttons type the commands. */
+.play-open { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-4) !important; }
+.play-note { color: var(--ink-muted); font: 400 14px/20px var(--font-sans); }
+.play { grid-column: 1 / -1; min-width: 0; background: var(--sheet); box-shadow: var(--shadow-sheet); padding: var(--space-3) var(--space-4) var(--space-4); scroll-margin-top: var(--space-6); }
+.play[hidden] { display: none; }
+.play-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: var(--stroke-hair) dashed var(--ink-muted); font-family: var(--font-mono); }
+.term { font: 400 15px/22px var(--font-mono); display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-areas: "log side" "line side"; grid-template-rows: auto auto; column-gap: var(--space-5); }
+.term-log { grid-area: log; height: min(64vh, 540px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-2) var(--space-3) 0; }
+.term-side { grid-area: side; min-width: 0; padding-top: var(--space-2); }
+.term-line { grid-area: line; }
+.tl { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 78ch; }
+.tl-gap { height: 11px; }
+.tl-banner { font-weight: 700; padding: var(--space-1) 0; border-block: var(--stroke-rule) solid var(--ink); display: table; }
+.tl-head { font-weight: 700; }
+.tl-echo { color: var(--blue); font-weight: 700; }
+.tl-paper { margin: var(--space-2) 0; padding-left: var(--space-3); border-left: var(--stroke-rule) solid var(--line); max-width: 74ch; }
+.tl-note { color: var(--ink-muted); }
+.tl-item { padding-left: 2ch; text-indent: -2ch; }
+.tl-row { display: flex; align-items: baseline; gap: var(--space-2); max-width: 56ch; white-space: normal; }
+.tl-row > span:first-child { flex: 0 1 auto; }
+.tl-row::before { content: ""; order: 1; flex: 1 1 12px; min-width: 12px; border-bottom: var(--stroke-hair) dotted var(--ink-muted); transform: translateY(-4px); }
+.tl-row .tl-val { order: 2; text-align: right; white-space: nowrap; }
+.tl-row--long .tl-val { white-space: normal; }
+.tl-rownote { color: var(--ink-muted); max-width: 56ch; text-align: right; }
+/* The one thing here that is not text: the stamp lands on the card. */
+.tl-stamp { display: inline-block; width: auto; margin: var(--space-2) 0 var(--space-2) var(--space-3); padding: 2px 12px; border: 3px double var(--coral-ink); color: var(--coral-ink); font-weight: 700; letter-spacing: 0.14em; transform: rotate(-3deg); transform-origin: left center; animation: stamp 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-9deg) scale(1.7); } to { opacity: 1; transform: rotate(-3deg) scale(1); } }
+.term-status { margin: 0 0 var(--space-3); padding: var(--space-2) 0; border-bottom: var(--stroke-hair) dashed var(--ink-muted); font-weight: 700; font-size: 14px; line-height: 20px; }
+.term-status:empty { display: none; }
+.term-actions { display: grid; gap: var(--space-3); }
+.term-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.term-label { flex: 0 0 100%; color: var(--ink-muted); font-size: 14px; }
+.term-group > .term-label:only-child { flex-basis: auto; color: var(--ink); font-weight: 700; }
+.term .dn-btn { text-align: left; min-height: 36px; }
+.term .dn-btn.is-new { background: var(--sage); color: var(--on-field); }
+.term .dn-btn.is-new:hover { background: var(--sky); }
+.term .dn-btn.is-read { color: var(--ink-muted); }
+.term .dn-btn.is-stamp { color: var(--coral-ink); outline: var(--stroke-rule) solid var(--coral-ink); outline-offset: -2px; padding-inline: var(--space-3); }
+.term .dn-btn.is-stamp::before, .term .dn-btn.is-stamp::after { content: none; }
+.term .dn-btn.is-stamp:hover { background: var(--coral); color: var(--on-coral); }
+.term-field { display: inline-flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-muted); }
+.term-field input { width: 9ch; padding: 4px 2px; border: 0; border-bottom: var(--stroke-rule) solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: 700 16px/24px var(--font-mono); }
+.term-check { display: flex; align-items: baseline; gap: var(--space-2); flex: 1 1 100%; cursor: pointer; }
+.term-check input { accent-color: var(--blue); width: 16px; height: 16px; transform: translateY(2px); }
+.term-note { margin: 0; color: var(--ink-muted); font: 400 14px/20px var(--font-sans); max-width: 62ch; }
+.term-line { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-2); border-top: var(--stroke-hair) dashed var(--ink-muted); }
+.term-line[hidden] { display: none; }
+.term-prompt { color: var(--blue); font-weight: 700; }
+.term-input { flex: 1 1 auto; min-width: 0; padding: 6px 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); font: 400 16px/24px var(--font-mono); }
+.term-input::placeholder { color: var(--ink-muted); opacity: 0.8; }
+.term-input:focus { outline: none; }
+.term-line:focus-within { border-top-color: var(--blue); border-top-style: solid; }
+@media (max-width: 980px) {
+  .term { display: block; }
+  .term-log { height: 42vh; min-height: 240px; }
+  .term-side { padding-top: 0; }
+  .term-status { margin-bottom: var(--space-2); border-bottom: 0; border-top: var(--stroke-hair) dashed var(--ink-muted); }
+  .term-actions { gap: var(--space-2); }
+  .term-label { display: none; }
+  .term-group > .term-label:only-child { display: block; }
+  /* The papers in one row that scrolls sideways, so the buttons never push the paper off the screen. */
+  .term-group.is-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--space-3)); padding-right: var(--space-3); }
+  .term-group.is-strip::-webkit-scrollbar { display: none; }
+  .term-group.is-strip .dn-btn { flex: 0 0 auto; white-space: nowrap; }
+}
+@media (max-width: 720px) {
+  .play { margin-inline: calc(-1 * var(--space-2)); padding: var(--space-2) var(--space-3) var(--space-3); }
+  .term { font-size: 14px; line-height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-stamp { animation: none; } }
+
 /* The index of everything else: one line per project, and the line opens in place. */
 .group + .group { margin-top: var(--space-5); }
 .group-name { margin: 0 0 var(--space-2); font-weight: 400; color: var(--ink-muted); font-family: var(--font-mono); }

@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tokens.css?v=11">
   <link rel="stylesheet" href="assets/css/ds.css?v=11">
-  <link rel="stylesheet" href="assets/css/site.css?v=11">
+  <link rel="stylesheet" href="assets/css/site.css?v=12">
   <script>
     (function () {
       try {
@@ -135,7 +135,7 @@
           <ul class="does" data-l="en">
             <li>Files land on the desk through the day. For each one you write an amount in marks and hit one of three stamps: tolerate, press or remove.</li>
             <li>You never know what the man really earns. The dispatch, the men in the field, the newspaper and his own envelope don't agree.</li>
-            <li>What you collect above what you wrote down stays with you, and at home three bills are waiting. On the test day the only way to pay all three is to work out the truth and then steal.</li>
+            <li>What you collect above what you wrote down stays with you, and at home three bills are waiting. On the trial day the only way to pay all three is to work out the truth and then steal.</li>
           </ul>
           <ul class="does" data-l="sr">
             <li>Kartoni stižu na sto tokom dana. Na svaki upišeš iznos u markama i udariš jedan od tri pečata: tolerisati, pritisnuti ili ukloniti.</li>
@@ -147,6 +147,17 @@
             <dt>status</dt><dd data-l="en">One full day plays in Unity, from the title to the morning after, in an office of grey boxes. The art and the other days come next.</dd><dd data-l="sr">Jedan ceo dan se igra u Unityju, od naslova do sledećeg jutra, u kancelariji od sivih kutija. Grafika i ostali dani slede.</dd>
             <dt><span data-l="en">team</span><span data-l="sr">tim</span></dt><dd data-l="en">Two of us: I lead the code and the story, the other author does the art.</dd><dd data-l="sr">Nas dvojica: ja vodim kod i priču, drugi autor radi grafiku.</dd>
           </dl>
+          <p class="play-open">
+            <button type="button" class="dn-btn dn-btn--fill" data-sluzba-start aria-expanded="false" aria-controls="sluzba-igra"><span data-l="en">play the trial day</span><span data-l="sr">odigraj probni dan</span></button>
+            <span class="play-note" data-l="en">As text, here on the page. About ten minutes.</span><span class="play-note" data-l="sr">Kao tekst, ovde na strani. Desetak minuta.</span>
+          </p>
+        </div>
+        <div class="play" id="sluzba-igra" hidden>
+          <div class="play-head">
+            <span class="path"><b>:/</b>sluzba/<span data-l="en">trial-day</span><span data-l="sr">probni-dan</span></span>
+            <button type="button" class="dn-btn" data-sluzba-close><span data-l="en">close</span><span data-l="sr">zatvori</span></button>
+          </div>
+          <div class="term" data-sluzba-host></div>
         </div>
       </article>
 
@@ -1088,6 +1099,6 @@
     <p class="keys"><kbd>j</kbd> <kbd>k</kbd> <span data-l="en">next / previous project</span><span data-l="sr">sledeći / prethodni rad</span></p>
   </footer>
 </div>
-<script src="assets/js/main.js?v=11" defer></script>
+<script src="assets/js/main.js?v=12" defer></script>
 </body>
 </html>
