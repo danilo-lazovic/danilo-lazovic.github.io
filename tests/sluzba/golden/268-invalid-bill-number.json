@@ -1,0 +1,8 @@
+{
+ "name": "invalid-bill-number",
+ "description": "A bill id written as a number.",
+ "input": {"paidBillIds":[5]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'paidBillIds' must hold bill ids as strings.","actionIndex":-1}
+}

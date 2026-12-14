@@ -1,0 +1,8 @@
+{
+ "name": "invalid-negative-estimate",
+ "description": "A negative estimate.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":-1,"officialLevyDm":0,"actualChargeDm":0,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.negativeEstimate",
+ "exitCode": 2,
+ "output": {"error":"Estimate must not be negative.","actionIndex":0}
+}

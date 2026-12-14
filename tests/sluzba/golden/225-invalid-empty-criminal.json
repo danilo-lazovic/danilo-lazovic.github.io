@@ -1,0 +1,8 @@
+{
+ "name": "invalid-empty-criminal",
+ "description": "An empty criminal id.",
+ "input": {"actions":[{"decide":{"criminalId":"","estimateDm":1,"officialLevyDm":1,"actualChargeDm":1,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.unknownCriminal",
+ "exitCode": 2,
+ "output": {"error":"Unknown criminal ''.","actionIndex":0}
+}

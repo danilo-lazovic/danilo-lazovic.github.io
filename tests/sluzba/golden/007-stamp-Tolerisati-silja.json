@@ -1,0 +1,8 @@
+{
+ "name": "stamp-Tolerisati-silja",
+ "description": "Only silja is decided, under Tolerisati, after two hours.",
+ "input": {"actions":[{"wait":120},{"decide":{"criminalId":"silja","estimateDm":1200,"officialLevyDm":300,"actualChargeDm":360,"stamp":"Tolerisati"}}]},
+ "expectCode": null,
+ "exitCode": 0,
+ "output": {"shift":{"officialTotalDm":300,"removalCostsDm":0,"secretTakeDm":60,"quotaDm":850,"quotaMet":false,"closingRate":1851,"cash":{"din":293832,"dm":108},"cards":[{"criminalId":"kanta","decided":false,"outcome":"Grows","auditSuspicious":false,"officialLevyDm":0,"secretTakeDm":0},{"criminalId":"profesor","decided":false,"outcome":"Grows","auditSuspicious":false,"officialLevyDm":0,"secretTakeDm":0},{"criminalId":"silja","decided":true,"outcome":"Calm","auditSuspicious":false,"officialLevyDm":300,"secretTakeDm":60}]},"morning":{"availableDm":277,"handedToBossDm":277,"bossShortfallDm":23,"removalCostsDm":0,"spentAtHomeDm":0,"tipsDm":0,"leftoverDm":0,"auditTriggered":false,"lines":[{"key":"morning.outcome.undecided","args":["kriminalac.kanta.ime"]},{"key":"morning.outcome.undecided","args":["kriminalac.profesor.ime"]},{"key":"morning.outcome.calm","args":["kriminalac.silja.ime"]},{"key":"morning.quota.missed","args":[]},{"key":"morning.boss.shortfall","args":["23"]},{"key":"racun.grejanje.posledica","args":[]},{"key":"racun.lekovi.posledica","args":[]},{"key":"racun.hrana.posledica","args":[]},{"key":"morning.agent.skims","args":["terenac.ciric.ime"]}]},"truth":{"kanta":1500,"profesor":700,"silja":1200},"inboxAtDecision":{"silja":["depesa","novine","direktiva","poruka-kanta"]},"decisions":[{"criminalId":"silja","minute":540,"rate":1166,"outcome":"Calm","envelopeDm":108,"envelopeDin":293832}],"exchanges":[]}
+}

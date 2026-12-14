@@ -1,0 +1,54 @@
+{
+  "dan.proba.uvod": "Kolega,\n\nostavljam vam sto kakav jeste. U sedam stižu depeša sa teleprintera i novine, do pola osam direktiva, posle telefon i poruke uz koverte. Nijedan papir nije potpun. Depeša broji robu, novine znaju cene, a ljudi lažu koliko smeju.\n\nZa svaki dospeli karton upišite procenu zarade i namet u markama, pa udarite pečat. TOLERISATI: plaća i radi dalje, deo daje u dinarima. PRITISNUTI: sve u markama, i oseti stisak. UKLONITI: potpis, trošak, a na njegovo mesto dođe drugi.\n\nŠto naplatite preko upisanog, ostaje vama. Kontrola poredi procene sa istim papirima. Dinare menjajte rano.\n\nSrećno. Meni nije išlo.\nM. R.",
+
+  "roba.benzin": "Benzin (litar)",
+  "roba.insulin": "Insulin (kutija)",
+  "roba.cigarete": "Strane cigarete (šteka)",
+
+  "kriminalac.kanta.ime": "Kanta",
+  "kriminalac.profesor.ime": "Profesor",
+  "kriminalac.silja.ime": "Šilja",
+
+  "terenac.ciric.ime": "Ćirić",
+
+  "dokument.depesa.naslov": "Depeša br. 0417-III, HITNO",
+  "dokument.depesa.tekst": "STROGO POVERLJIVO\nUPRAVA 9, Odsek za privredni nadzor\n\nPredmet: Operativna saznanja za tekući obračun\n\n1. Na rečnom prelazu kod Donje Brestovače u toku protekle sedmice evidentirano je prebacivanje 700 (sedamsto) litara benzina u kanisterima. Kanal se dovodi u vezu sa licem poznatim pod nadimkom KANTA. Prema operativnim saznanjima, deo goriva prosleđuje se preko reke za potrebe dobrovoljačkih jedinica.\n\n2. Vanrednim popisom u apoteci Treće opšte bolnice utvrđen je manjak od 60 (šezdeset) kutija insulina. Imenovani PROFESOR, bivši upravnik te apoteke, od ranije je poznat ovoj službi.\n\n3. Patrola rečne milicije zabeležila je u toku protekle sedmice noćna iskrcavanja ukupno 120 (sto dvadeset) šteka stranih cigareta na pristaništu kod Ciglane. Roba se raznosi po kioscima koje drži lice pod nadimkom ŠILJA.\n\nCene i troškovi nisu predmet ove depeše.\n\nDostavlja se na znanje i dalje postupanje.",
+
+  "dokument.novine.naslov": "KALDRMA, dnevni list, jutarnje izdanje",
+  "dokument.novine.tekst": "KALDRMA, cena 200 dinara (juče 150)\n\nPIJACA JUČE\nCene u markama, jer u dinarima više niko ne piše:\nbenzin iz kanistera, litar: 3\nstrane cigarete, šteka: 12\nbrašno, kilogram: 1\njaja, deset komada: 2\nkafa, sto grama: 3\n\nMALI OGLASI\nProdajem insulin, originalno pakovanje, 15 maraka kutija. Samo devize. Tel. 33-418, posle 20 č.\nMenjam zimske gume za drva. Tel. 41-062.\nDajem časove matematike za marke ili namirnice. Tel. 28-770.\nTražim bilo kakvu vest o sinu Draganu, otišao kao dobrovoljac u martu, od tada se ne javlja. Majka. Tel. 27-905.\n\nCRNA HRONIKA\nDevojčica (12) iz Donje Brestovače zadobila je teške opekotine dok je sa bratom pored puta prodavala benzin iz flaša. Prema rečima svedoka, kanister se zapalio od cigarete kupca. Prebačena je u Treću opštu bolnicu, gde, kako saznajemo, nema dovoljno zavoja ni lekova za opekotine.\n\nPISMA ČITALACA\nMoj muž je umro u Trećoj opštoj bolnici posle tri nedelje čekanja na insulin. U bolničkoj apoteci rekli su nam da ga nema. Istog dana sam ga videla u malom oglasu, za marke. Neka mi neko objasni kuda je otišao.\nS. M., penzionerka",
+
+  "dokument.direktiva.naslov": "Direktiva br. 12",
+  "dokument.direktiva.tekst": "STROGO POVERLJIVO\nUPRAVA 9, Kabinet načelnika\n\nPredmet: Postupanje u tekućem obračunu\n\n1. Kvota Odseka za tekući obračun iznosi 850 (osamsto pedeset) DM. Uplata isključivo u markama, najkasnije do kraja smene.\n\n2. Lica povezana sa snabdevanjem Odbora za pomoć dobrovoljcima ne diraju se. Mere pritiska i uklanjanja prema njima ne primenjuju se bez pismene saglasnosti načelnika.\n\n3. Procene upisane u kartone moraju odgovarati raspoloživim izvorima. Unutrašnja kontrola vrši uvid bez najave.\n\nPostupiti po nalogu. O preduzetom izvestiti.\n\nNačelnik\n\nRukom, na margini: „Brestovača spada ovde.“",
+
+  "dokument.poruka-kanta.naslov": "Poruka uz kovertu: Kanta",
+  "dokument.poruka-kanta.tekst": "Šefe, Kanta ovde, poštovanje.\n\nKakva nedelja, ne pitaj. Reka nabujala, čamdžija digao cenu, pa sam čamdžiji dao 400 maraka, a na prelazu još 200 da me puste. To ti je 600 maraka pre nego što sam ijedan litar prodao. Na kraju mi ostalo 1005 maraka, sve sam sabrao dvaput.\n\nDeca pored puta prodaju na flašu, narod nema para. I nemoj da zaboraviš da ja i one preko reke snabdevam, pa nek se i to nekom gore računa.\n\nPozdravi svoje.",
+
+  "dokument.poruka-ciric.naslov": "Telefon: terenac Ćirić",
+  "dokument.poruka-ciric.tekst": "Ćirić ovde. Kratko ću, sa govornice sam.\n\nCelu sedmicu sam noću bio na pristaništu kod Ciglane, sve sam video svojim očima. Šilja je za nedelju dana primio 84 šteke, ni šteku više, brojao sam dok su istovarali. Čamdžiji je za celu tu nedelju dao 240 maraka, ukupno, ni marku više. Kiosci rade, milicija ne smeta.\n\nE, i ako može nešto za benzin ovih dana, znate kako je. Javljam se.",
+
+  "dokument.poruka-profesor.naslov": "Pismo: Profesor",
+  "dokument.poruka-profesor.tekst": "Poštovani,\n\nne vidim smisla da lažem službu koja ionako broji moje kutije, pa ću biti kratak. U protekloj sedmici prodato je 60 kutija. Bolničaru i vozaču isplatio sam ukupno 200 maraka. Ostaje mi 700 maraka.\n\nZnam šta mislite. Te kutije bi u bolnici ionako dobili oni koji imaju vezu, a ne oni kojima su potrebne. Ja ih prodajem svakome ko ima marke. Ne tvrdim da je to bolje. Tvrdim samo da su brojke tačne.\n\nS poštovanjem,\nD. P.",
+
+  "dokument.poruka-silja.naslov": "Poruka: Šilja",
+  "dokument.poruka-silja.tekst": "Evo i od mene.\n\nLoša nedelja, ne zezam. Milicija se vrti oko pristaništa, kioskari kukaju, ljudi kupuju na komad. Čisto mi je ostalo 960 maraka. Toliko je.\n\nAko hoćeš deo u dinarima, ima dinara koliko hoćeš, meni je tako lakše. Samo nemoj da me stežeš, brate. Nisam ja Kanta.",
+
+  "racun.grejanje.ime": "Grejanje i struja, zaostatak",
+  "racun.grejanje.posledica": "Iz toplane su zatvorili radijatore u stanu. Ljilja i majka spavaju u kaputima, u istoj sobi, kraj rešoa.",
+  "racun.lekovi.ime": "Lekovi za majku, mesec dana",
+  "racun.lekovi.posledica": "Majka je ostala bez terapije za srce. Apoteka ne prima dinare, a oni iz malih oglasa traže još više.",
+  "racun.hrana.ime": "Hrana za kuću",
+  "racun.hrana.posledica": "Ljilja je otišla kod sestre po brašno i jaja. Ništa nije rekla. Jelena ove nedelje ne dolazi iz studentskog doma, kaže da ima ispit.",
+
+  "morning.outcome.grows": "{0}: prošao je lako, bez primedbi. Operativnim radom utvrđeno je da imenovani širi posao i traži nove kanale.",
+  "morning.outcome.calm": "{0}: namet uplaćen u roku. Novih saznanja nema.",
+  "morning.outcome.resentful": "{0}: namet uplaćen uz negodovanje. Imenovani se u razgovorima nepovoljno izražava o službi.",
+  "morning.outcome.refuses": "{0}: namet nije uplaćen. Prema saznanjima, imenovani traži drugu zaštitu.",
+  "morning.outcome.removed": "{0}: lice uklonjeno. Kanal su u toku noći preuzela nepoznata lica.",
+  "morning.outcome.undecided": "{0}: karton nije obrađen. Stari namet ostaje na snazi, a on to ume da pročita.",
+  "morning.quota.met": "Kvota za obračun je ispunjena. Načelnik nema primedbi.",
+  "morning.quota.missed": "Kvota za obračun nije ispunjena.",
+  "morning.boss.shortfall": "Načelnik nalaže da se razlika od {0} DM nadoknadi u sledećem obračunu. Opomena je uneta u lični dosije.",
+  "morning.audit": "Unutrašnja kontrola zatražila je uvid u kartone. Upisane procene ne odgovaraju izvorima. Pozivate se na razgovor.",
+  "morning.agent.bought": "{0} je primio svoj deo. Kaže da će ubuduće brojati pažljivije.",
+  "morning.agent.skims": "{0} i dalje javlja manje nego što depeša beleži. Razlika ostaje kod njega."
+}

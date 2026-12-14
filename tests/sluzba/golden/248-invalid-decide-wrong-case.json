@@ -1,0 +1,8 @@
+{
+ "name": "invalid-decide-wrong-case",
+ "description": "A decision field in the wrong case.",
+ "input": {"actions":[{"decide":{"CriminalId":"kanta","estimateDm":1,"officialLevyDm":0,"actualChargeDm":0,"stamp":"Ukloniti"}}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"Unknown 'decide' property 'CriminalId'; expected exactly criminalId, estimateDm, officialLevyDm, actualChargeDm and stamp, written in that case.","actionIndex":0}
+}

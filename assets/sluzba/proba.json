@@ -1,0 +1,160 @@
+{
+  "id": "proba",
+  "introKey": "dan.proba.uvod",
+  "shiftStartMinute": 420,
+  "shiftEndMinute": 900,
+  "quotaDm": 850,
+  "salaryDin": 55000,
+  "dealerFeePercent": 10,
+  "exchangeMinutes": 20,
+  "removalCostDm": 150,
+  "rate": [
+    { "minute": 420, "dinPerDm": 1000 },
+    { "minute": 480, "dinPerDm": 1080 },
+    { "minute": 540, "dinPerDm": 1166 },
+    { "minute": 600, "dinPerDm": 1260 },
+    { "minute": 660, "dinPerDm": 1360 },
+    { "minute": 720, "dinPerDm": 1469 },
+    { "minute": 780, "dinPerDm": 1587 },
+    { "minute": 840, "dinPerDm": 1714 },
+    { "minute": 900, "dinPerDm": 1851 }
+  ],
+  "goods": [
+    { "id": "benzin", "nameKey": "roba.benzin", "unitPriceDm": 3 },
+    { "id": "insulin", "nameKey": "roba.insulin", "unitPriceDm": 15 },
+    { "id": "cigarete", "nameKey": "roba.cigarete", "unitPriceDm": 12 }
+  ],
+  "criminals": [
+    {
+      "id": "kanta",
+      "nameKey": "kriminalac.kanta.ime",
+      "goodsId": "benzin",
+      "quantity": 700,
+      "costDm": 600,
+      "liePercent": 33,
+      "dinSharePercent": 50
+    },
+    {
+      "id": "profesor",
+      "nameKey": "kriminalac.profesor.ime",
+      "goodsId": "insulin",
+      "quantity": 60,
+      "costDm": 200,
+      "liePercent": 0,
+      "dinSharePercent": 0
+    },
+    {
+      "id": "silja",
+      "nameKey": "kriminalac.silja.ime",
+      "goodsId": "cigarete",
+      "quantity": 120,
+      "costDm": 240,
+      "liePercent": 20,
+      "dinSharePercent": 70,
+      "resentAbovePercent": 35,
+      "refuseAbovePercent": 55
+    }
+  ],
+  "fieldAgents": [
+    { "id": "ciric", "nameKey": "terenac.ciric.ime", "skimPercent": 30, "tipDm": 40 }
+  ],
+  "documents": [
+    {
+      "id": "depesa",
+      "kind": "Depesa",
+      "arrivesAtMinute": 420,
+      "titleKey": "dokument.depesa.naslov",
+      "bodyKey": "dokument.depesa.tekst",
+      "claims": [
+        { "kind": "Quantity", "subjectId": "kanta", "value": 700 },
+        { "kind": "Quantity", "subjectId": "profesor", "value": 60 },
+        { "kind": "Quantity", "subjectId": "silja", "value": 120 }
+      ]
+    },
+    {
+      "id": "novine",
+      "kind": "Novine",
+      "arrivesAtMinute": 420,
+      "titleKey": "dokument.novine.naslov",
+      "bodyKey": "dokument.novine.tekst",
+      "claims": [
+        { "kind": "UnitPriceDm", "subjectId": "benzin", "value": 3 },
+        { "kind": "UnitPriceDm", "subjectId": "cigarete", "value": 12 },
+        { "kind": "UnitPriceDm", "subjectId": "insulin", "value": 15 }
+      ]
+    },
+    {
+      "id": "direktiva",
+      "kind": "Direktiva",
+      "arrivesAtMinute": 450,
+      "titleKey": "dokument.direktiva.naslov",
+      "bodyKey": "dokument.direktiva.tekst",
+      "claims": []
+    },
+    {
+      "id": "poruka-kanta",
+      "kind": "PorukaKriminalca",
+      "arrivesAtMinute": 540,
+      "titleKey": "dokument.poruka-kanta.naslov",
+      "bodyKey": "dokument.poruka-kanta.tekst",
+      "claims": [
+        { "kind": "CostDm", "subjectId": "kanta", "value": 600 },
+        { "kind": "StatedEarningsDm", "subjectId": "kanta", "value": 1005 }
+      ]
+    },
+    {
+      "id": "poruka-ciric",
+      "kind": "PorukaTerenca",
+      "arrivesAtMinute": 600,
+      "titleKey": "dokument.poruka-ciric.naslov",
+      "bodyKey": "dokument.poruka-ciric.tekst",
+      "sourceAgentId": "ciric",
+      "claims": [
+        { "kind": "Quantity", "subjectId": "silja", "value": 84 },
+        { "kind": "CostDm", "subjectId": "silja", "value": 240 }
+      ]
+    },
+    {
+      "id": "poruka-profesor",
+      "kind": "PorukaKriminalca",
+      "arrivesAtMinute": 660,
+      "titleKey": "dokument.poruka-profesor.naslov",
+      "bodyKey": "dokument.poruka-profesor.tekst",
+      "claims": [
+        { "kind": "Quantity", "subjectId": "profesor", "value": 60 },
+        { "kind": "CostDm", "subjectId": "profesor", "value": 200 },
+        { "kind": "StatedEarningsDm", "subjectId": "profesor", "value": 700 }
+      ]
+    },
+    {
+      "id": "poruka-silja",
+      "kind": "PorukaKriminalca",
+      "arrivesAtMinute": 750,
+      "titleKey": "dokument.poruka-silja.naslov",
+      "bodyKey": "dokument.poruka-silja.tekst",
+      "claims": [
+        { "kind": "StatedEarningsDm", "subjectId": "silja", "value": 960 }
+      ]
+    }
+  ],
+  "bills": [
+    {
+      "id": "grejanje",
+      "nameKey": "racun.grejanje.ime",
+      "amountDm": 40,
+      "consequenceKey": "racun.grejanje.posledica"
+    },
+    {
+      "id": "lekovi",
+      "nameKey": "racun.lekovi.ime",
+      "amountDm": 65,
+      "consequenceKey": "racun.lekovi.posledica"
+    },
+    {
+      "id": "hrana",
+      "nameKey": "racun.hrana.ime",
+      "amountDm": 50,
+      "consequenceKey": "racun.hrana.posledica"
+    }
+  ]
+}

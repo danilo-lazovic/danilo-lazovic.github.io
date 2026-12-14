@@ -1,0 +1,8 @@
+{
+ "name": "invalid-criminal-null",
+ "description": "A null criminal id.",
+ "input": {"actions":[{"decide":{"criminalId":null,"estimateDm":0,"officialLevyDm":0,"actualChargeDm":0,"stamp":"Tolerisati"}}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'criminalId' must be a string.","actionIndex":0}
+}

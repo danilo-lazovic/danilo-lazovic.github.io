@@ -1,0 +1,8 @@
+{
+ "name": "invalid-exchange-fraction",
+ "description": "A fractional exchange.",
+ "input": {"actions":[{"exchange":1.5}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'exchange' must be a whole number of dinars.","actionIndex":0}
+}

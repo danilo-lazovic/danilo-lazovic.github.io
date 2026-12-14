@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w000-more-than-held",
+ "description": "Kanta pays 300000 din at minute 420 (rate 1000); then exchange 300001 (more-than-held).",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":300001}]},
+ "expectCode": "exchange.moreThanHeld",
+ "exitCode": 2,
+ "output": {"error":"Cannot exchange more dinars than the wallet holds.","actionIndex":1}
+}

@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w420-one",
+ "description": "Kanta pays 514200 din at minute 840 (rate 1714); then exchange 1 (one).",
+ "input": {"actions":[{"wait":420},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":1}]},
+ "expectCode": "exchange.noMarks",
+ "exitCode": 2,
+ "output": {"error":"1 dinars buy no marks once the dealer has taken his fee; the smallest amount that does is 3428 dinars.","actionIndex":2}
+}

@@ -1,0 +1,8 @@
+{
+ "name": "invalid-tip-fraction",
+ "description": "A fractional tip.",
+ "input": {"agentTipsDm":{"ciric":1.5}},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"The tip for field agent 'ciric' must be a whole number of marks.","actionIndex":-1}
+}

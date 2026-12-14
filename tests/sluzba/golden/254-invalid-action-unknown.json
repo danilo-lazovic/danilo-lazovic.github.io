@@ -1,0 +1,8 @@
+{
+ "name": "invalid-action-unknown",
+ "description": "An action nobody knows.",
+ "input": {"actions":[{"nap":1}]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"Unknown action 'nap'; expected 'wait', 'decide' or 'exchange'.","actionIndex":0}
+}

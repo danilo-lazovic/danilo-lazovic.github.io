@@ -1,0 +1,8 @@
+{
+ "name": "invalid-negative-levy",
+ "description": "A negative official levy.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":0,"officialLevyDm":-1,"actualChargeDm":0,"stamp":"Tolerisati"}}]},
+ "expectCode": "decide.negativeLevy",
+ "exitCode": 2,
+ "output": {"error":"Official levy must not be negative.","actionIndex":0}
+}

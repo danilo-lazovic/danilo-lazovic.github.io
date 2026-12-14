@@ -1,0 +1,8 @@
+{
+ "name": "invalid-actions-not-array",
+ "description": "Actions that are an object.",
+ "input": {"actions":{}},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'actions' must be an array of actions.","actionIndex":-1}
+}

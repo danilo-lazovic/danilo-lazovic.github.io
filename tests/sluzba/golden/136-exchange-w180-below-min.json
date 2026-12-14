@@ -1,0 +1,8 @@
+{
+ "name": "exchange-w180-below-min",
+ "description": "Kanta pays 378000 din at minute 600 (rate 1260); then exchange 2519 (below-min).",
+ "input": {"actions":[{"wait":180},{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":2519}]},
+ "expectCode": "exchange.noMarks",
+ "exitCode": 2,
+ "output": {"error":"2519 dinars buy no marks once the dealer has taken his fee; the smallest amount that does is 2520 dinars.","actionIndex":2}
+}

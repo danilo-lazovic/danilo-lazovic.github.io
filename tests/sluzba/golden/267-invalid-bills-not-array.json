@@ -1,0 +1,8 @@
+{
+ "name": "invalid-bills-not-array",
+ "description": "Paid bills that are not an array.",
+ "input": {"paidBillIds":"grejanje"},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"'paidBillIds' must be an array of bill ids.","actionIndex":-1}
+}

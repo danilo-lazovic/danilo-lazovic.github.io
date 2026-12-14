@@ -1,0 +1,8 @@
+{
+ "name": "invalid-action-null",
+ "description": "An action that is null.",
+ "input": {"actions":[null]},
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"An action must be a JSON object such as {\"wait\": 30}.","actionIndex":0}
+}

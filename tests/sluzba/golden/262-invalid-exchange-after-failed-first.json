@@ -1,0 +1,8 @@
+{
+ "name": "invalid-exchange-after-failed-first",
+ "description": "Exchange more than held after a decision.",
+ "input": {"actions":[{"decide":{"criminalId":"kanta","estimateDm":1500,"officialLevyDm":300,"actualChargeDm":600,"stamp":"Tolerisati"}},{"exchange":1349801}]},
+ "expectCode": "exchange.moreThanHeld",
+ "exitCode": 2,
+ "output": {"error":"Cannot exchange more dinars than the wallet holds.","actionIndex":1}
+}

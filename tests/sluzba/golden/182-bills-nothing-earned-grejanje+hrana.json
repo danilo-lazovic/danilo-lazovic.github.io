@@ -1,0 +1,8 @@
+{
+ "name": "bills-nothing-earned-grejanje+hrana",
+ "description": "No decisions: only the salary is left, so bills do not fit.",
+ "input": {"actions":[],"paidBillIds":["grejanje","hrana"]},
+ "expectCode": "settle.overspent",
+ "exitCode": 2,
+ "output": {"error":"Bills and tips come to 90 DM but only 26 DM is left after the boss.","actionIndex":-1}
+}

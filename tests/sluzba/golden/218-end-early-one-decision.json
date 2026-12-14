@@ -1,0 +1,8 @@
+{
+ "name": "end-early-one-decision",
+ "description": "Shift ended right at the start after one decision.",
+ "input": {"actions":[{"decide":{"criminalId":"profesor","estimateDm":700,"officialLevyDm":100,"actualChargeDm":150,"stamp":"Tolerisati"}}]},
+ "expectCode": null,
+ "exitCode": 0,
+ "output": {"shift":{"officialTotalDm":100,"removalCostsDm":0,"secretTakeDm":50,"quotaDm":850,"quotaMet":false,"closingRate":1851,"cash":{"din":0,"dm":150},"cards":[{"criminalId":"kanta","decided":false,"outcome":"Grows","auditSuspicious":false,"officialLevyDm":0,"secretTakeDm":0},{"criminalId":"profesor","decided":true,"outcome":"Calm","auditSuspicious":false,"officialLevyDm":100,"secretTakeDm":50},{"criminalId":"silja","decided":false,"outcome":"Grows","auditSuspicious":false,"officialLevyDm":0,"secretTakeDm":0}]},"morning":{"availableDm":176,"handedToBossDm":100,"bossShortfallDm":0,"removalCostsDm":0,"spentAtHomeDm":0,"tipsDm":0,"leftoverDm":76,"auditTriggered":false,"lines":[{"key":"morning.outcome.undecided","args":["kriminalac.kanta.ime"]},{"key":"morning.outcome.calm","args":["kriminalac.profesor.ime"]},{"key":"morning.outcome.undecided","args":["kriminalac.silja.ime"]},{"key":"morning.quota.missed","args":[]},{"key":"racun.grejanje.posledica","args":[]},{"key":"racun.lekovi.posledica","args":[]},{"key":"racun.hrana.posledica","args":[]},{"key":"morning.agent.skims","args":["terenac.ciric.ime"]}]},"truth":{"kanta":1500,"profesor":700,"silja":1200},"inboxAtDecision":{"profesor":["depesa","novine"]},"decisions":[{"criminalId":"profesor","minute":420,"rate":1000,"outcome":"Calm","envelopeDm":150,"envelopeDin":0}],"exchanges":[]}
+}

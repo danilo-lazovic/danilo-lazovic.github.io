@@ -1,0 +1,8 @@
+{
+ "name": "invalid-script-array",
+ "description": "A script that is an array.",
+ "input": [],
+ "expectCode": null,
+ "exitCode": 2,
+ "output": {"error":"The script must be a JSON object with 'actions', 'paidBillIds' and 'agentTipsDm'.","actionIndex":-1}
+}
