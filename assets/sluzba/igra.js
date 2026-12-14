@@ -14,11 +14,10 @@
   var T = {
     sr: {
       'banner': 'SLUŽBA (radni naziv), probni dan',
-      'how.title': 'KAKO SE IGRA',
-      'how.1': 'Dodirnite dugme ispod, ili ukucajte komandu i pritisnite Enter. Komanda pomoc objašnjava sve komande i pravila.',
-      'how.2': 'Smena traje od 07:00 do 15:00. Sat stoji dok čitate i razmišljate; pomeraju ga samo čekanje i menjanje. Novi papiri stižu kako sat odmiče.',
-      'how.3': 'U zagradi iznad dugmadi vidite sat, kurs marke i svoj novčanik.',
-      'how.4': 'Uobičajeni redosled: pročitajte papire, sačekajte nove, udarite pečat na svaki karton, pa kraj (obračun i sledeće jutro).',
+      'open.1': '{0}. Na stolu vas čekaju pismo i prvi papiri.',
+      'open.2': 'Pročitajte ih, sačekajte nove, udarite pečat na svaki karton, pa kraj. Pravila su pod pomoć.',
+      'letter': 'Pismo na stolu',
+      'rate': 'kurs {0}', 'wallet': 'novčanik: {0} DM, {1} din',
       'status': '[{0} | kurs {1} | novčanik: {2} DM, {3} din]',
       'desk.title': 'NA STOLU U {0}',
       'desk.papers': 'Papiri',
@@ -26,7 +25,6 @@
       'desk.unread': 'nepročitano',
       'desk.nothing': '(još ništa nije stiglo)',
       'desk.cards': 'Kartoni (oznaka, ime, roba, odluka)',
-      'desk.hint': 'Papiri o svakom licu pristižu tokom cele smene. Ako pečat udarite rano, odlučujete bez njih.',
       'nodecision': 'bez odluke',
       'came': 'Stiglo u {0}: {1}   (citaj {2})',
       'now': 'Sada je {0}.',
@@ -107,7 +105,7 @@
       'morning': 'SLEDEĆE JUTRO',
       'where': 'Gde je otišao novac: načelniku {0} DM, za račune {1} DM, terencima {2} DM, vama ostaje {3} DM.',
       'theend': 'Kraj dana. Hvala što ste igrali.',
-      'b.wait': 'čekaj {0} min', 'b.change': 'menjaj sve', 'b.desk': 'sto', 'b.help': 'pomoć', 'b.end': 'kraj',
+      'b.wait': 'čekaj {0} min', 'b.change': 'menjaj sve', 'b.letter': 'pismo', 'b.help': 'pomoć', 'b.end': 'kraj',
       'b.yes': 'da', 'b.no': 'ne', 'b.back': 'nazad', 'b.pay': 'plati izabrano', 'b.paynone': 'ne plaćam nijedan',
       'b.tip': 'ostavi', 'b.again': 'igraj ponovo', 'b.enter': 'enter',
       'l.papers': 'papiri', 'l.cards': 'kartoni', 'l.clock': 'sat',
@@ -145,11 +143,10 @@
     },
     en: {
       'banner': 'SLUŽBA (working title), trial day',
-      'how.title': 'HOW TO PLAY',
-      'how.1': 'Press a button below, or type a command and press Enter. The command help explains every command and rule.',
-      'how.2': 'The shift runs from 07:00 to 15:00. The clock stands still while you read and think; only waiting and changing money move it. New papers arrive as the clock moves on.',
-      'how.3': 'The bracket above the buttons shows the clock, the rate of the mark and your wallet.',
-      'how.4': 'The usual order: read the papers, wait for new ones, stamp every card, then end (the settlement and the next morning).',
+      'open.1': '{0}. A letter and the first papers are waiting on the desk.',
+      'open.2': 'Read them, wait for new ones, stamp every card, then end. The rules are under help.',
+      'letter': 'The letter on the desk',
+      'rate': 'rate {0}', 'wallet': 'wallet: {0} DM, {1} din',
       'status': '[{0} | rate {1} | wallet: {2} DM, {3} din]',
       'desk.title': 'ON THE DESK AT {0}',
       'desk.papers': 'Papers',
@@ -157,7 +154,6 @@
       'desk.unread': 'unread',
       'desk.nothing': '(nothing has arrived yet)',
       'desk.cards': 'Cards (id, name, goods, decision)',
-      'desk.hint': 'Papers about each person keep arriving through the whole shift. If you stamp early, you decide without them.',
       'nodecision': 'no decision',
       'came': 'Arrived at {0}: {1}   (read {2})',
       'now': 'It is now {0}.',
@@ -238,7 +234,7 @@
       'morning': 'THE NEXT MORNING',
       'where': 'Where the money went: {0} DM to the Chief, {1} DM on bills, {2} DM to field agents, {3} DM left for you.',
       'theend': 'End of the day. Thank you for playing.',
-      'b.wait': 'wait {0} min', 'b.change': 'change all', 'b.desk': 'desk', 'b.help': 'help', 'b.end': 'end',
+      'b.wait': 'wait {0} min', 'b.change': 'change all', 'b.letter': 'letter', 'b.help': 'help', 'b.end': 'end',
       'b.yes': 'yes', 'b.no': 'no', 'b.back': 'back', 'b.pay': 'pay the ticked ones', 'b.paynone': 'pay none',
       'b.tip': 'leave it', 'b.again': 'play again', 'b.enter': 'enter',
       'l.papers': 'papers', 'l.cards': 'cards', 'l.clock': 'clock',
@@ -295,7 +291,7 @@
   /* English words for the commands; the game itself runs on the Serbian ones. */
   var ALIAS = {
     help: 'pomoc', 'pomoć': 'pomoc', desk: 'sto', read: 'citaj', 'čitaj': 'citaj', card: 'karton',
-    levy: 'namet', change: 'menjaj', wait: 'cekaj', 'čekaj': 'cekaj', end: 'kraj'
+    levy: 'namet', change: 'menjaj', wait: 'cekaj', 'čekaj': 'cekaj', end: 'kraj', letter: 'pismo'
   };
   var STAMPS = { T: 'Tolerisati', P: 'Pritisnuti', U: 'Ukloniti' };
 
@@ -304,7 +300,7 @@
     var loc = { sr: C.LocTable.fromObject(content.sr), en: C.LocTable.fromObject(content.en) };
     function L(key, args) { return loc[lang()].get(key, args); }
 
-    var session, mode, read, made, shift, closedByPlayer, left, paidBills, tips, tipAt, hinted, form;
+    var session, mode, read, made, shift, closedByPlayer, left, paidBills, tips, tipAt, letterRead, form;
 
     host.textContent = '';
     var el = {
@@ -373,17 +369,12 @@
     function begin() {
       session = new C.DaySession(day);
       mode = 'shift'; read = {}; made = {}; shift = null; closedByPlayer = false;
-      paidBills = []; tips = {}; tipAt = 0; hinted = false; form = null;
+      paidBills = []; tips = {}; tipAt = 0; letterRead = false; form = null;
       el.log.textContent = '';
       out(t('banner'), 'tl-banner');
       gap();
-      out(L(day.introKey), 'tl-paper');
-      gap();
-      out(t('how.title'), 'tl-head');
-      out(t('how.1')); out(t('how.2')); out(t('how.3')); gap(); out(t('how.4'));
-      gap();
-      desk();
-      gap(); out(t('desk.hint')); hinted = true;
+      out(t('open.1', [clock(session.minute)]));
+      out(t('open.2'));
       el.log.scrollTop = 0;
       paint();
     }
@@ -603,6 +594,7 @@
       if (cmd === 'pomoc') {
         out(t('help', [clock(day.shiftStartMinute), clock(day.shiftEndMinute), day.removalCostDm, day.dealerFeePercent, minutes(day.exchangeMinutes), dots(day.salaryDin)]), 'tl-help');
       } else if (cmd === 'sto') desk();
+      else if (cmd === 'pismo') { letterRead = true; out(t('letter'), 'tl-head'); out(L(day.introKey), 'tl-paper'); }
       else if (cmd === 'citaj') cmdRead(args);
       else if (cmd === 'karton') {
         if (!args.length) day.criminals.forEach(showCard);
@@ -661,7 +653,12 @@
     }
 
     function paint() {
-      el.status.textContent = mode === 'shift' || mode === 'confirm' ? statusText() : '';
+      el.status.textContent = '';
+      if (mode === 'shift' || mode === 'confirm') {
+        var w = session.wallet, c1 = make('b', 'term-clock'), r1 = make('span'), w1 = make('span', 'term-wallet');
+        c1.textContent = clock(session.minute); r1.textContent = t('rate', [rate(session.currentRate)]); w1.textContent = t('wallet', [w.dm, dots(w.din)]);
+        el.status.appendChild(c1); el.status.appendChild(r1); el.status.appendChild(w1);
+      }
       enter.textContent = t('b.enter');
       el.input.placeholder = t(mode === 'shift' ? 'f.typing' : 'f.answer');
       el.actions.textContent = '';
@@ -670,6 +667,7 @@
       if (mode === 'shift' && form) { paintLevy(form); return; }
       if (mode === 'shift') {
         var papers = g = group(t('l.papers'), 'is-strip');
+        g.appendChild(button(t('b.letter'), function () { run(lang() === 'sr' ? 'pismo' : 'letter'); }, letterRead ? 'is-read' : 'is-new'));
         session.inbox.forEach(function (d, i) {
           g.appendChild(button((i + 1) + ' ' + L(d.titleKey), function () { run((lang() === 'sr' ? 'citaj ' : 'read ') + (i + 1)); }, read[d.id] ? 'is-read' : 'is-new'));
         });
@@ -679,10 +677,8 @@
           else g.appendChild(button(name(c), function () { form = c; paint(); }));
         });
         g = group(t('l.clock'));
-        [10, 30, 60].forEach(function (n) { g.appendChild(button(t('b.wait', [n]), function () { run((lang() === 'sr' ? 'cekaj ' : 'wait ') + n); })); });
+        [30, 60].forEach(function (n) { g.appendChild(button(t('b.wait', [n]), function () { run((lang() === 'sr' ? 'cekaj ' : 'wait ') + n); })); });
         if (session.wallet.din > 0) g.appendChild(button(t('b.change'), function () { run(lang() === 'sr' ? 'menjaj sve' : 'change all'); }));
-        g = group('');
-        g.appendChild(button(t('b.desk'), function () { run(lang() === 'sr' ? 'sto' : 'desk'); }));
         g.appendChild(button(t('b.help'), function () { run(lang() === 'sr' ? 'pomoc' : 'help'); }));
         g.appendChild(button(t('b.end'), function () { run(lang() === 'sr' ? 'kraj' : 'end'); }));
         /* On a phone the papers sit in one row that scrolls sideways: bring the first unread one into it. */
