@@ -59,15 +59,20 @@
     mark();
   })();
 
-  /* j and k step through the projects, the way they step through lines in vim. */
+  /* j and k step through the projects, the way they step through lines in vim.
+     On a game they scroll to it; on a row of the index they put the focus there, so Enter opens it. */
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== 'j' && e.key !== 'k')) return;
     if (/^(input|textarea|select)$/i.test(e.target.tagName || '')) return;
-    var cases = [].slice.call(document.querySelectorAll('.case')), at = -1;
-    cases.forEach(function (c, n) { if (c.getBoundingClientRect().top < 80) at = n; });
-    var onTop = at > -1 && Math.abs(cases[at].getBoundingClientRect().top) < 80;
-    var next = e.key === 'j' ? cases[at + 1] : cases[onTop ? at - 1 : at];
-    if (next) next.scrollIntoView({ block: 'start' });
+    var items = [].slice.call(document.querySelectorAll('.game, details.row')), at = -1;
+    var focused = document.activeElement && document.activeElement.closest ? document.activeElement.closest('details.row') : null;
+    if (focused) at = items.indexOf(focused);
+    else items.forEach(function (c, n) { if (c.getBoundingClientRect().top < 80) at = n; });
+    var onTop = focused || (at > -1 && Math.abs(items[at].getBoundingClientRect().top) < 80);
+    var next = e.key === 'j' ? items[at + 1] : items[onTop ? at - 1 : at];
+    if (!next) return;
+    if (next.matches('details')) { next.querySelector('summary').focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' }); }
+    else { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); next.scrollIntoView({ block: 'start' }); }
   });
 
   /* Footer: what time it is in Belgrade right now. */
@@ -81,12 +86,12 @@
     setInterval(tick, 20000);
   });
 
-  /* Case studies: each drawing prints line by line the first time it comes into view. */
+  /* The index: a row opens in place, and its drawing prints line by line the first time. */
   (function () {
-    var cases = document.querySelectorAll('.case');
+    var rows = document.querySelectorAll('details.row');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cases.forEach(function (c) {
-      var pre = c.querySelector('.art pre');
+    rows.forEach(function (r) {
+      var pre = r.querySelector('.art pre');
       if (!pre || pre.querySelector('.ink')) return;
       var ink = document.createElement('span');
       ink.className = 'ink';
@@ -94,20 +99,157 @@
       pre.appendChild(ink);
     });
     root.classList.add('js');
-    function show(c) {
-      if (c.classList.contains('in')) return;
-      c.classList.add('in');
-      var ink = c.querySelector('.art .ink');
+    function show(r) {
+      if (r.classList.contains('in')) return;
+      r.classList.add('in');
+      var ink = r.querySelector('.art .ink');
       if (!ink || still || !ink.animate) return;
       var n = Math.max(1, ink.textContent.split('\n').length);
       ink.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-        { duration: Math.min(1400, n * 45), easing: 'steps(' + n + ', end)' });
+        { duration: Math.min(1100, n * 36), easing: 'steps(' + n + ', end)' });
     }
-    if (!('IntersectionObserver' in window)) { cases.forEach(show); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -18% 0px' });
-    cases.forEach(function (c) { io.observe(c); });
+    rows.forEach(function (r) {
+      r.addEventListener('toggle', function () { if (r.open) show(r); });
+      if (r.open) show(r);
+    });
+    /* A link to #p03 opens that row. */
+    function fromHash() {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && el.matches('details.row')) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  })();
+
+  /* Games: every screenshot is first drawn in characters made from that same picture, printed line by
+     line, and then the picture itself comes in over it, row by row. Once per game on scroll, and a
+     shorter version when you pick another shot from the strip. */
+  (function () {
+    var RAMP = ' .:-=+*#%@', COLS = 84;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cv = document.createElement('canvas');
+
+    function grid(shot) {
+      var r = shot.getBoundingClientRect();
+      var rows = Math.max(8, Math.round(COLS * 0.6 * r.height / Math.max(1, r.width)));
+      shot.style.setProperty('--cols', COLS);
+      shot.style.setProperty('--rows', rows);
+      return rows;
+    }
+    function ascii(img, rows) {
+      cv.width = COLS; cv.height = rows;
+      var cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, COLS, rows);
+      var d = cx.getImageData(0, 0, COLS, rows).data, lum = [], lo = 255, hi = 0, i, v;
+      for (i = 0; i < d.length; i += 4) {
+        v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        lum.push(v); if (v < lo) lo = v; if (v > hi) hi = v;
+      }
+      /* Rank every cell among the others, then mix that with its plain brightness: a flat, hazy
+         picture still uses the whole ramp, but a sky stays lighter than a rock. */
+      var sorted = lum.slice().sort(function (p, q) { return p - q; }), n = sorted.length;
+      function rank(v) {
+        var a = 0, b = n - 1, m;
+        while (a < b) { m = (a + b) >> 1; if (sorted[m] < v) a = m + 1; else b = m; }
+        return a / Math.max(1, n - 1);
+      }
+      var span = Math.max(1, hi - lo), dark = isDark(), out = '', x, y, t;
+      for (y = 0; y < rows; y++) {
+        for (x = 0; x < COLS; x++) {
+          v = lum[y * COLS + x];
+          t = 0.6 * rank(v) + 0.4 * (v - lo) / span;   /* 0 dark, 1 light */
+          if (!dark) t = 1 - t;                         /* on paper the dark parts get the heavy characters */
+          out += RAMP.charAt(Math.min(RAMP.length - 1, Math.floor(t * t * RAMP.length)));
+        }
+        out += '\n';
+      }
+      return out;
+    }
+    function ready(img, fn) {
+      if (img.complete && img.naturalWidth) fn();
+      else img.addEventListener('load', fn, { once: true });
+    }
+    function play(shot, quick) {
+      var img = shot.querySelector('img'), pre = shot.querySelector('.shot-ascii');
+      shot.classList.add('seen');
+      if (still || !img.animate || !pre) return;
+      var rows = grid(shot), txt;
+      try { txt = ascii(img, rows); } catch (e) { return; }
+      pre.textContent = txt;
+      pre.style.visibility = 'visible';
+      var t1 = quick ? 0 : Math.min(900, rows * 28), hold = quick ? 160 : 420, t2 = quick ? 420 : 800;
+      if (t1) pre.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+        { duration: t1, easing: 'steps(' + rows + ', end)' });
+      var a = img.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+        { duration: t2, delay: t1 + hold, easing: 'steps(' + rows + ', end)', fill: 'backwards' });
+      a.onfinish = function () { pre.style.visibility = 'hidden'; };
+    }
+
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var img = e.target.querySelector('img');
+        img.loading = 'eager';
+        ready(img, function () { play(e.target, false); });
+      });
+    }, { rootMargin: '0px 0px -22% 0px' }) : null;
+
+    document.querySelectorAll('[data-shots]').forEach(function (box) {
+      var shot = box.querySelector('.shot'), img = shot.querySelector('img');
+      var cap = box.querySelector('.shot-cap'), btns = [].slice.call(box.querySelectorAll('.strip button'));
+      function caption(b) {
+        if (!cap || !b) return;
+        cap.querySelector('[data-l="en"]').textContent = b.getAttribute('data-en') || '';
+        cap.querySelector('[data-l="sr"]').textContent = b.getAttribute('data-sr') || '';
+        img.alt = b.getAttribute(root.getAttribute('data-lang') === 'sr' ? 'data-sr' : 'data-en') || '';
+      }
+      /* A strip item can be a clip: its still frame comes in like any other shot, and the clip
+         itself starts only when you press play. No sound, and it loops. */
+      var playBtn = shot.querySelector('.shot-play'), video = null, clip = null;
+      function kind(b) {
+        if (video) { video.pause(); video.parentNode.removeChild(video); video = null; }
+        clip = b ? b.getAttribute('data-video') : null;
+        shot.classList.remove('playing');
+        shot.classList.toggle('has-video', !!clip);
+      }
+      function toggle() {
+        if (!clip) return;
+        if (!video) {
+          video = document.createElement('video');
+          video.className = 'shot-video';
+          video.muted = true; video.loop = true; video.playsInline = true;
+          video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+          video.src = clip;
+          video.addEventListener('click', toggle);
+          shot.insertBefore(video, playBtn);
+        }
+        if (video.paused) { video.play(); shot.classList.add('playing'); }
+        else { video.pause(); shot.classList.remove('playing'); }
+      }
+      if (playBtn) playBtn.addEventListener('click', toggle);
+      caption(btns[0]);
+      kind(btns[0]);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.getAttribute('aria-pressed') === 'true') return;
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          caption(b);
+          kind(b);
+          img.loading = 'eager';
+          img.src = b.getAttribute('data-src');
+          ready(img, function () { play(shot, true); });
+        });
+      });
+      var game = box.closest('.game');
+      if (io) io.observe(shot); else shot.classList.add('seen');
+      if (game) {
+        if (!io) game.classList.add('in');
+        else new IntersectionObserver(function (es, o) {
+          es.forEach(function (e) { if (e.isIntersecting) { game.classList.add('in'); o.disconnect(); } });
+        }, { rootMargin: '0px 0px -22% 0px' }).observe(game);
+      }
+    });
   })();
 
   /* Nem' kad: an ASCII clock that shows the real time. 21 x 11 characters, redrawn every second. */
