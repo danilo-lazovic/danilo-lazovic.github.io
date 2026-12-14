@@ -57,38 +57,79 @@ body { margin: 0; background: var(--paper); }
 .sec { padding-top: var(--space-6); }
 .sec-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-5); }
 
-/* Project grid */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); padding: 0 7px 7px 0; }
-.dn-card__media { container-type: inline-size; }
-.dn-card__media pre { font-size: min(7px, calc((100cqw - 32px) / 47.5)); white-space: pre; }
-.dn-card__title { font-style: normal; position: relative; }
-/* A prompt appears in front of the title of the card you are on. */
-a.dn-card .dn-card__title::before { content: ">"; position: absolute; left: -17px; color: var(--blue); opacity: 0; }
-a.dn-card:hover .dn-card__title::before, a.dn-card:focus-visible .dn-card__title::before { opacity: 1; }
-
-/* Where a project lives, written as a path: :/kafeterija/2026 */
+/* Where a project lives, written as a path: :/kafeterija */
 .path { text-transform: none; letter-spacing: 0; font-size: 14px; }
 .path b { color: var(--blue); font-weight: 700; }
 
-/* On a phone the grid is only an index: the drawings come once, in the case studies below. */
-@media (max-width: 640px) {
-  .grid { gap: var(--space-3); }
-  .grid .dn-card__media, .grid .dn-tags { display: none; }
-  .grid .dn-card__body { padding: var(--space-3); gap: var(--space-1); }
-  .grid .dn-card__title { font-size: 21px; line-height: 26px; }
-  .grid .dn-card__text { margin: 0; font-size: 15px; line-height: 22px; }
+/* Games: the picture is the point, so it gets the wide column. */
+.game { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); padding: var(--space-5) 0 var(--space-6); align-items: start; }
+.game + .game { border-top: var(--stroke-hair) dashed var(--ink-muted); padding-top: var(--space-6); }
+.game-shots { min-width: 0; padding-right: 6px; }
+.game-text > * + * { margin-top: var(--space-3); }
+.game-text h2.dn-heading { font-size: 44px; line-height: 48px; }
+.game-text .lead { margin-top: var(--space-3); }
+.game-text blockquote { margin: var(--space-4) 0 0; padding: 0; font: italic 400 17px/26px var(--font-mono); color: var(--ink); }
+.shot { position: relative; margin: 0; aspect-ratio: 16 / 9; background: var(--sheet); box-shadow: var(--shadow-sheet); overflow: hidden; container-type: size; }
+.shot img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot-ascii {
+  position: absolute; inset: 0; margin: 0; visibility: hidden; pointer-events: none; overflow: hidden; white-space: pre;
+  color: var(--blue); font: 400 calc(100cqw / (var(--cols, 84) * 0.6)) / calc(100cqh / var(--rows, 28)) var(--font-mono);
+}
+.shot-video { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.shot-play { position: absolute; z-index: 3; left: var(--space-3); bottom: var(--space-3); display: none; background: var(--sheet); box-shadow: 3px 3px 0 0 var(--sky); }
+.shot-play:hover { background: var(--sky); }
+.shot.has-video.seen .shot-play { display: inline-flex; }
+.shot-play .when-playing, .shot.playing .shot-play .when-paused { display: none; }
+.shot.playing .shot-play .when-playing { display: inline; }
+.shot.playing .shot-play { opacity: 0; transition: opacity 200ms ease 900ms; }
+.shot.playing:hover .shot-play, .shot.playing .shot-play:focus-visible { opacity: 1; transition-delay: 0s; }
+.strip button[data-video] { position: relative; }
+.strip button[data-video]::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -5px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--sheet); filter: drop-shadow(1px 1px 0 var(--blue)); }
+.strip { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+.strip button { flex: 0 1 104px; min-width: 0; padding: 0; border: 0; background: var(--sheet); cursor: pointer; opacity: 0.6; outline: var(--stroke-rule) solid transparent; outline-offset: 2px; }
+.strip button img { display: block; width: 100%; height: auto; }
+.strip button:hover { opacity: 1; }
+.strip button[aria-pressed="true"] { opacity: 1; outline-color: var(--blue); }
+.shot-cap { margin: var(--space-3) 0 0; min-height: 20px; color: var(--ink-muted); font: 400 14px/20px var(--font-sans); }
+/* Until main.js has drawn the characters, the picture waits; without JavaScript it is simply there. */
+.js .shot:not(.seen) img { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .js .shot:not(.seen) img { visibility: visible; } }
+@media (max-width: 980px) {
+  .game { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-4) 0 var(--space-5); }
+  .game-text h2.dn-heading { font-size: 34px; line-height: 38px; }
+}
+
+/* The index of everything else: one line per project, and the line opens in place. */
+.group + .group { margin-top: var(--space-5); }
+.group-name { margin: 0 0 var(--space-2); font-weight: 400; color: var(--ink-muted); font-family: var(--font-mono); }
+.row { border-top: var(--stroke-hair) dashed var(--ink-muted); }
+.row:last-child { border-bottom: var(--stroke-hair) dashed var(--ink-muted); }
+.row summary {
+  display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4);
+  align-items: baseline; padding: var(--space-3) 0; cursor: pointer; list-style: none;
+}
+.row summary::-webkit-details-marker { display: none; }
+.row-title { position: relative; margin: 0; font: 700 21px/28px var(--font-mono); }
+/* A prompt appears in front of the title of the row you are on. */
+.row-title::before { content: ">"; position: absolute; left: -17px; color: var(--blue); opacity: 0; }
+.row summary:hover .row-title::before, .row summary:focus-visible .row-title::before, .row[open] .row-title::before { opacity: 1; }
+.row-text { max-width: 62ch; }
+.row-mark { font: 700 15px/26px var(--font-mono); color: var(--blue); }
+.row-mark::before { content: "[+]"; }
+.row[open] .row-mark::before { content: "[-]"; }
+@media (max-width: 720px) {
+  .row summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .row-text { grid-column: 1 / -1; grid-row: 2; }
+  .row-title { font-size: 19px; line-height: 26px; }
 }
 
 /* Case studies: the drawing on the left, what the thing does on the right */
-.case { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); padding: var(--space-6) 0; align-items: start; }
-.case + .dn-divider { margin: 0; }
+.case { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); padding: var(--space-3) 0 var(--space-5); align-items: start; }
+.case-text > .does:first-child, .case-text > .lead:first-child { margin-top: 0; }
 .case-text > * + * { margin-top: var(--space-3); }
-.case-text .dn-card__meta { margin: 0 0 var(--space-3); }
-.case-text h2.dn-heading { margin-bottom: var(--space-2); font-size: 40px; line-height: 44px; }
 .lead { font: 400 20px/30px var(--font-sans); margin: var(--space-4) 0 0; }
 .case-text p { margin: 0; }
 .case-text p + p { margin-top: var(--space-3); }
-.case-text blockquote { margin: var(--space-4) 0 0; padding: 0; font: italic 400 17px/26px var(--font-mono); color: var(--ink); }
 .does { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); }
 .does li { position: relative; padding-left: 26px; }
 .does li::before { content: "+"; position: absolute; left: 2px; top: 0; font: 700 17px/26px var(--font-mono); color: var(--blue); }
@@ -106,19 +147,16 @@ a.dn-card:hover .dn-card__title::before, a.dn-card:focus-visible .dn-card__title
 .muted { color: var(--ink-muted); }
 .mono { font-family: var(--font-mono); }
 @media (max-width: 980px) {
-  .case { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-5) 0; }
-  .case-text h2.dn-heading { font-size: 34px; line-height: 38px; }
+  .case { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-2) 0 var(--space-4); }
 }
 
-/* A drawing prints line by line the first time it scrolls into view, and the rule under the title draws
-   itself. main.js adds .js to <html> and .in to a case; without JavaScript everything is simply there. */
-.js .case .dn-heading::after { clip-path: inset(0 100% 0 0); }
-.js .case.in .dn-heading::after { clip-path: inset(0); transition: clip-path 700ms steps(28) 150ms; }
-.js .case:not(.in) .art .ink { visibility: hidden; }
+/* The rule under a game's title draws itself when the game scrolls into view, and a drawing in the
+   index prints line by line when its row opens. main.js adds .js to <html> and .in to the game or row. */
+.js .game .dn-heading::after { clip-path: inset(0 100% 0 0); }
+.js .game.in .dn-heading::after { clip-path: inset(0); transition: clip-path 700ms steps(28) 150ms; }
 .art .ink { display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .js .case .dn-heading::after { clip-path: none; transition: none; }
-  .js .case:not(.in) .art .ink { visibility: visible; }
+  .js .game .dn-heading::after { clip-path: none; transition: none; }
 }
 
 /* Info */
