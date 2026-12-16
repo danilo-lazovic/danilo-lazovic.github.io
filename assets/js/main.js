@@ -197,7 +197,7 @@
 
     document.querySelectorAll('[data-shots]').forEach(function (box) {
       var shot = box.querySelector('.shot'), img = shot.querySelector('img');
-      var cap = box.querySelector('.shot-cap'), btns = [].slice.call(box.querySelectorAll('.strip button'));
+      var cap = box.querySelector('.shot-cap'), btns = [].slice.call(box.querySelectorAll('.strip > button[data-src]'));
       function caption(b) {
         if (!cap || !b) return;
         cap.querySelector('[data-l="en"]').textContent = b.getAttribute('data-en') || '';

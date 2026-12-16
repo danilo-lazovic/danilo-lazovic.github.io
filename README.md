@@ -29,6 +29,10 @@ What moves, all of it drawn in characters by `main.js`:
 The print-in is skipped for visitors who ask for reduced motion. Without JavaScript every drawing is
 simply there, as written in `index.html`.
 
+A game is pictures only: its name and stack (`.dn-tags`) on one line, then the big shot with every
+other shot in a grid of two beside it, and one caption line under the shot that is open. No description.
+Thumbnails are `*-s.jpg`, 480 x 270; a game with five shots gets its clip as one tall tile (`class="tall"`).
+
 A case study is a drawing on the left and, on the right, one sentence about what the thing is, a
 short list of what it does (`<ul class="does">`) and a few facts (`<dl class="rows facts">`).
 On a phone the grid at the top turns into a plain index, because the drawings come again below.
