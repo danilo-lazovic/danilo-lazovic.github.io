@@ -39,6 +39,8 @@
   });
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  /* The title block is dated the day you look at it, as d. m. yyyy. */
+  document.querySelectorAll('[data-date]').forEach(function (el) { var d = new Date(); el.textContent = d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear(); });
 
   /* Nav: the brackets move to the section that is on screen. */
   (function () {
@@ -102,7 +104,7 @@
     function show(r) {
       if (r.classList.contains('in')) return;
       r.classList.add('in');
-      var ink = r.querySelector('.art .ink');
+      var ink = (r._case || r).querySelector('.art .ink');
       if (!ink || still || !ink.animate) return;
       var n = Math.max(1, ink.textContent.split('\n').length);
       ink.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
@@ -112,13 +114,64 @@
       r.addEventListener('toggle', function () { if (r.open) show(r); });
       if (r.open) show(r);
     });
-    /* A link to #p03 opens that row. */
+    /* On a wide screen the index is a register: the list on the left, and the plate on the right shows
+       the row you point at or focus, its drawing and what it does. The case itself moves into the
+       plate and back, so the live drawings keep running. On a phone every row opens in place. */
+    var reg = document.querySelector('.reg'), plate = reg && reg.querySelector('.plate');
+    var wide = window.matchMedia('(min-width: 981px)'), cur = null;
+    function caseOf(r) { return r._case || (r._case = r.querySelector('.case')); }
+    function put(r) {
+      if (!plate || r === cur) return;
+      if (cur) { cur.classList.remove('on'); cur.appendChild(caseOf(cur)); }
+      cur = r; r.classList.add('on');
+      plate.querySelector('.plate-body').appendChild(caseOf(r));
+      plate.querySelector('.plate-code').textContent = r.querySelector('.row-code').textContent;
+      plate.querySelector('.plate-title').innerHTML = r.querySelector('.row-title').innerHTML;
+      var t = plate.querySelector('.plate-text'); t.textContent = '';
+      r.querySelectorAll('.row-text').forEach(function (x) { t.appendChild(x.cloneNode(true)); });
+      show(r);
+    }
+    function mode() {
+      if (!plate) return;
+      if (wide.matches) {
+        plate.hidden = false;
+        rows.forEach(function (r) { r.open = false; });
+        put(cur || rows[0]);
+      } else if (cur) {
+        cur.classList.remove('on'); cur.appendChild(caseOf(cur)); cur = null; plate.hidden = true;
+      }
+    }
+    if (plate) {
+      rows.forEach(function (r) {
+        var sum = r.querySelector('summary');
+        sum.addEventListener('mouseenter', function () { if (wide.matches) put(r); });
+        sum.addEventListener('focus', function () { if (wide.matches) put(r); });
+        sum.addEventListener('click', function (e) { if (wide.matches) { e.preventDefault(); put(r); } });
+      });
+      if (wide.addEventListener) wide.addEventListener('change', mode); else wide.addListener(mode);
+      mode();
+    }
+    /* A link to #p03 opens that row, or puts it on the plate. */
     function fromHash() {
       var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (el && el.matches('details.row')) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+      if (!el || !el.matches('details.row')) return;
+      if (plate && wide.matches) { put(el); reg.scrollIntoView({ block: 'start' }); }
+      else { el.open = true; el.scrollIntoView({ block: 'start' }); }
     }
     window.addEventListener('hashchange', fromHash);
     fromHash();
+  })();
+
+  /* Info: pointing at a job or a school lights up its place on the site plan. */
+  (function () {
+    var plan = document.querySelector('.site-plan');
+    if (!plan) return;
+    document.querySelectorAll('.info-cv [data-place]').forEach(function (dd) {
+      var spot = plan.querySelector('.place[data-place="' + dd.getAttribute('data-place') + '"]');
+      if (!spot) return;
+      dd.addEventListener('mouseenter', function () { spot.classList.add('lit'); });
+      dd.addEventListener('mouseleave', function () { spot.classList.remove('lit'); });
+    });
   })();
 
   /* Games: every screenshot is first drawn in characters made from that same picture, printed line by
@@ -195,6 +248,7 @@
       });
     }, { rootMargin: '0px 0px -22% 0px' }) : null;
 
+    var phone = window.matchMedia('(max-width: 720px)');
     document.querySelectorAll('[data-shots]').forEach(function (box) {
       var shot = box.querySelector('.shot'), img = shot.querySelector('img');
       var cap = box.querySelector('.shot-cap'), btns = [].slice.call(box.querySelectorAll('.strip > button[data-src]'));
@@ -230,8 +284,43 @@
       if (playBtn) playBtn.addEventListener('click', toggle);
       caption(btns[0]);
       kind(btns[0]);
+      /* On a phone the big shot steps aside and the strip becomes one row of pictures you swipe through.
+         The picture you stop on gets the caption and the count, and a clip plays inside its own tile. */
+      var strip = box.querySelector('.strip'), meta = document.createElement('div');
+      meta.className = 'shot-meta'; meta.setAttribute('aria-hidden', 'true');
+      if (cap) box.insertBefore(meta, cap);
+      function count(b) {
+        var n = btns.indexOf(b);
+        meta.innerHTML = '<span class="dots">' + btns.map(function (o, i) { return i === n ? '\u25a0' : '\u25a1'; }).join(' ') + '</span><span>' + (n + 1) + ' / ' + btns.length + '</span>';
+      }
+      count(btns[0]);
+      var settle = 0;
+      strip.addEventListener('scroll', function () {
+        if (!phone.matches) return;
+        cancelAnimationFrame(settle);
+        settle = requestAnimationFrame(function () {
+          var left = strip.getBoundingClientRect().left, b = btns[0], best = Infinity;
+          btns.forEach(function (o) { var d = Math.abs(o.getBoundingClientRect().left - left); if (d < best) { best = d; b = o; } });
+          if (b.getAttribute('aria-pressed') === 'true') return;
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          caption(b); count(b);
+          btns.forEach(function (o) { if (o !== b && o._clip && !o._clip.paused) { o._clip.pause(); o.classList.remove('playing'); } });
+        });
+      }, { passive: true });
+      function tileClip(b) {
+        if (!b._clip) {
+          var v = b._clip = document.createElement('video');
+          v.muted = true; v.loop = true; v.playsInline = true;
+          v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+          v.src = b.getAttribute('data-video');
+          b.appendChild(v);
+        }
+        if (b._clip.paused) { b._clip.play(); b.classList.add('playing'); }
+        else { b._clip.pause(); b.classList.remove('playing'); }
+      }
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
+          if (phone.matches) { if (b.hasAttribute('data-video')) tileClip(b); return; }
           if (b.getAttribute('aria-pressed') === 'true') return;
           btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
           caption(b);
@@ -594,67 +683,4 @@
     var catFrame = makeCatLife(48, 27);
     animate(catPre, 70, function (t) { catPre.innerHTML = catFrame(t); });
   }
-
-  /* Info: particles flowing through one narrow neck, drawn with the ramp " .:-=+*#%@".
-     They slow down where the channel narrows, so a queue builds up in front of the cut.
-     The dotted walls show the channel getting narrower. */
-  var flowPre = document.querySelector('.flow-ascii');
-  if (!flowPre) return;
-
-  var COLS = 60, ROWS = 18, CUT = 26, YC = (ROWS - 1) / 2;
-  var HMAX = 8.4, HMIN = 0.7;
-  var RAMP = ' .:-=+*#%@';
-  var grid = new Float32Array(COLS * ROWS);
-  var parts = [];
-
-  function half(x) {
-    var span = x < CUT ? CUT : COLS - 1 - CUT;
-    var d = Math.min(1, Math.abs(x - CUT) / span);
-    return HMIN + (HMAX - HMIN) * Math.pow(d, 1.3);
-  }
-
-  function spawn() {
-    parts.push({ x: -1 - Math.random() * 6, u: Math.random() * 2 - 1, v: 0.3 + Math.random() * 0.2 });
-  }
-
-  function step() {
-    for (var i = 0; i < grid.length; i++) grid[i] *= 0.62;
-    for (var p = parts.length - 1; p >= 0; p--) {
-      var q = parts[p];
-      var h = half(Math.max(0, q.x));
-      q.x += q.v * (0.18 + 0.82 * (h - HMIN) / (HMAX - HMIN));
-      q.u = Math.max(-1, Math.min(1, q.u + (Math.random() - 0.5) * 0.08));
-      if (q.x >= COLS) { parts.splice(p, 1); continue; }
-      if (q.x < 0) continue;
-      var cx = Math.round(q.x), cy = Math.round(YC + q.u * half(q.x));
-      if (cy >= 0 && cy < ROWS && cx < COLS) grid[cy * COLS + cx] += 1;
-    }
-    while (parts.length < 320) spawn();
-  }
-
-  function render() {
-    var out = '';
-    for (var y = 0; y < ROWS; y++) {
-      for (var x = 0; x < COLS; x++) {
-        var v = grid[y * COLS + x];
-        var idx = v <= 0.05 ? 0 : Math.min(RAMP.length - 1, 1 + Math.floor(Math.sqrt(v) * 2.4));
-        var ch = RAMP[idx];
-        var edge = Math.abs(Math.abs(y - YC) - (half(x) + 1)) < 0.5;
-        if (x === CUT && idx === 0) {
-          out += y % 2 ? '<span class="cut">:</span>' : ' ';
-        } else if (x === CUT) {
-          out += '<span class="cut">' + ch + '</span>';
-        } else if (idx === 0 && edge) {
-          out += '<span class="wall">.</span>';
-        } else {
-          out += ch;
-        }
-      }
-      out += '\n';
-    }
-    flowPre.innerHTML = out;
-  }
-
-  for (var w = 0; w < 400; w++) step();
-  animate(flowPre, 80, function (t) { if (t) step(); render(); });
 })();
