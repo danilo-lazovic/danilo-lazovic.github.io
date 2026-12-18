@@ -1,19 +1,19 @@
-/* Tokens from the "Danilo" design system (tokens.json). Two themes: Papir (light, default) and Noc (dark). */
+/* Tokens from the "Danilo" design system (tokens.json). Two themes: Ozalid (light, default, the colours of an old diazo print of a drawing) and Noc (dark). */
 :root {
-  --paper: #ece8be;
-  --sheet: #fbfaf3;
-  --ink: #1c1b17;
-  --ink-muted: #5f5c4a;
-  --line: #cfc9a0;
-  --blue: #4762b0;
-  --on-blue: #fbfaf3;
-  --coral: #e88a66;
-  --coral-ink: #a8401c;
-  --on-coral: #1c1b17;
-  --sky: #afc4ec;
-  --sage: #c3dca0;
-  --on-field: #1c1b17;
-  --shadow-sheet: 4px 4px 0 0 #afc4ec;
+  --paper: #f1efe6;
+  --sheet: #fbfaf5;
+  --ink: #2b2a5e;
+  --ink-muted: #6c6a98;
+  --line: #d4d1e2;
+  --blue: #4a46a8;
+  --on-blue: #fbfaf5;
+  --coral: #c9472e;
+  --coral-ink: #b23a22;
+  --on-coral: #fbfaf5;
+  --sky: #e2e0f0;
+  --sage: #dfe6cf;
+  --on-field: #2b2a5e;
+  --shadow-sheet: 4px 4px 0 0 #cfcbe6;
   --shadow-none: none;
 
   --font-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
@@ -37,38 +37,38 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #17160f;
-    --sheet: #222017;
-    --ink: #ece8ce;
-    --ink-muted: #a9a58c;
-    --line: #3a3726;
-    --blue: #94aeee;
-    --on-blue: #17160f;
-    --coral: #ee8a63;
-    --coral-ink: #f29c7a;
-    --on-coral: #17160f;
-    --sky: #3e4f7a;
-    --sage: #4c5e36;
-    --on-field: #ece8ce;
-    --shadow-sheet: 4px 4px 0 0 #3e4f7a;
+    --paper: #191a33;
+    --sheet: #22233f;
+    --ink: #e6e4f4;
+    --ink-muted: #a3a1c8;
+    --line: #34365a;
+    --blue: #a9a6f2;
+    --on-blue: #191a33;
+    --coral: #e8735a;
+    --coral-ink: #f08f78;
+    --on-coral: #191a33;
+    --sky: #2c2e55;
+    --sage: #3c4a33;
+    --on-field: #e6e4f4;
+    --shadow-sheet: 4px 4px 0 0 #2c2e55;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --paper: #17160f;
-  --sheet: #222017;
-  --ink: #ece8ce;
-  --ink-muted: #a9a58c;
-  --line: #3a3726;
-  --blue: #94aeee;
-  --on-blue: #17160f;
-  --coral: #ee8a63;
-  --coral-ink: #f29c7a;
-  --on-coral: #17160f;
-  --sky: #3e4f7a;
-  --sage: #4c5e36;
-  --on-field: #ece8ce;
-  --shadow-sheet: 4px 4px 0 0 #3e4f7a;
+  --paper: #191a33;
+  --sheet: #22233f;
+  --ink: #e6e4f4;
+  --ink-muted: #a3a1c8;
+  --line: #34365a;
+  --blue: #a9a6f2;
+  --on-blue: #191a33;
+  --coral: #e8735a;
+  --coral-ink: #f08f78;
+  --on-coral: #191a33;
+  --sky: #2c2e55;
+  --sage: #3c4a33;
+  --on-field: #e6e4f4;
+  --shadow-sheet: 4px 4px 0 0 #2c2e55;
   color-scheme: dark;
 }
