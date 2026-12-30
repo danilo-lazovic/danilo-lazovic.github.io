@@ -34,6 +34,7 @@ simply there, as written in `index.html`.
 A game is pictures only: its name and stack (`.dn-tags`) on one line, then the big shot with every
 other shot in a grid of two beside it, and one caption line under the shot that is open. No description.
 Thumbnails are `*-s.jpg`, 480 x 270; a game with five shots gets its clip as one tall tile (`class="tall"`).
+Big shots are 1600 x 900, except Poštar's, which are 1440 x 810: the size its build renders at.
 
 The work section is a register: one line per project with its code (K-01), name and status. On a wide
 screen the plate on the right shows the line you point at: its drawing, one sentence, what it does
