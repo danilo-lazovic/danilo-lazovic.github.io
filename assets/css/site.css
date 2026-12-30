@@ -20,6 +20,9 @@ body { margin: 0; background: var(--paper); }
 .toggles .dn-btn { padding: var(--space-1) var(--space-1); color: var(--ink-muted); }
 .toggles .dn-btn:hover { color: var(--on-field); }
 @media (max-width: 560px) { .dn-nav ul { gap: var(--space-2); } .nav-right { gap: var(--space-2); } }
+/* Five links: on a narrow phone the hidden brackets are gap enough, and at 320 px the letters close up too. */
+@media (max-width: 400px) { .dn-nav ul { gap: 0; } }
+@media (max-width: 340px) { .dn-nav ul { letter-spacing: 0; } }
 
 /* Hero: name, path, and the small ASCII animation on one sky field */
 .hero {
